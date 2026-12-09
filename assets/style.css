@@ -191,18 +191,37 @@ a:hover { color: #E8A074; }
   .alt-header, .alt-navbar { transition: none; }
   .alt-header .alt-iconbtn { transition: none; }
 }
-.alt-statgrid {
-  display: grid; justify-content: start; gap: 14px 14px; padding-top: 20px;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
-  grid-template-columns: repeat(3, minmax(0, auto));
+.alt-upcard {
+  /* once the hero stacks, the column goes full width; the card keeps the banner's proportions instead */
+  max-width: 440px;
 }
-.alt-statv { margin: 0 0 4px; font-size: 19px; font-weight: 700; letter-spacing: -0.015em; }
-.alt-statl { margin: 0; font-size: 12px; color: #A79F96; }
-@media (max-width: 620px) {
-  /* three columns only just fit here, so the figures step down rather than clip */
-  .alt-statgrid { gap: 12px 10px; }
-  .alt-statv { font-size: 17px; }
-  .alt-statl { font-size: 11px; }
+/* Upwork card in the hero: the same badge, split credentials and footer the LinkedIn banner carries. */
+.alt-upbadge {
+  display: inline-block; margin-bottom: 7px; padding: 4px 11px; border-radius: 999px;
+  background: #0E7A00; font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 11px; font-weight: 700; letter-spacing: 0.012em; color: #FFFFFF;
+}
+.alt-upname {
+  margin: 0 0 4px; display: flex; align-items: center; gap: 8px;
+  font-family: 'Bricolage Grotesque', 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 21px; font-weight: 700; letter-spacing: -0.02em; color: #FBFAF8;
+}
+.alt-upmeta { margin: 0; font-size: 13px; color: #A79F96; }
+.alt-upsplit {
+  display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between;
+  gap: 12px 18px; padding-top: 18px; border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+.alt-uprows { display: flex; flex-direction: column; gap: 11px; }
+.alt-uprow { margin: 0; display: flex; align-items: center; gap: 11px; font-size: 14px; font-weight: 600; color: #FBFAF8; }
+.alt-upstatus { margin: 0; display: flex; align-items: center; gap: 9px; font-size: 14px; font-weight: 600; color: #2BC98E; }
+.alt-upfootrow { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 9px 16px; }
+.alt-upfoot { margin: 0; font-size: 13px; color: #A79F96; }
+.alt-uplink { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 500; color: #2BC98E; text-decoration: none; }
+.alt-uplink:hover { text-decoration: underline; }
+@media (max-width: 560px) {
+  /* the name is the first thing to crowd on a narrow card, so it steps down alone */
+  .alt-upname { font-size: 19px; }
+  .alt-upsplit { gap: 14px; }
 }
 .alt-client {
   position: relative; overflow: hidden; display: flex; flex-direction: column;
