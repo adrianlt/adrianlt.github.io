@@ -183,7 +183,7 @@ a:hover { color: #E8A074; }
   background: rgba(18, 17, 16, 0.74);
   -webkit-backdrop-filter: blur(22px) saturate(160%);
   backdrop-filter: blur(22px) saturate(160%);
-  border-color: rgba(255, 255, 255, 0.13);
+  border-color: transparent;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 14px 34px rgba(0, 0, 0, 0.5);
 }
 /* Controls keep one size in both states; only the bar around them changes. */
@@ -219,7 +219,8 @@ a:hover { color: #E8A074; }
      have to outrank them. */
   .alt-header.alt-shrunk { padding: 8px clamp(10px, 3vw, 18px) 0; }
   .alt-header.alt-shrunk .alt-navbar {
-    max-width: 640px; padding: 5px 6px 5px 14px; border-radius: 999px;
+    /* 34px controls + 13px either side + 1px border = a 62px pill, matching the reference */
+    max-width: 640px; padding: 13px 10px 13px 16px; border-radius: 999px;
   }
   .alt-header.alt-shrunk .alt-iconbtn { min-height: 34px !important; padding: 0 !important; }
   /* Menu is icon only here: no label, no box, and a glyph big enough to read at a glance. */
