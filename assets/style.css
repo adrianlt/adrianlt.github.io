@@ -1,0 +1,223 @@
+*, *::before, *::after { box-sizing: border-box; }
+html, body { scroll-behavior: smooth; }
+section[id] { scroll-margin-top: 96px; }
+body { margin: 0; background: #121110; -webkit-font-smoothing: antialiased; }
+a { color: #D4794F; }
+a:hover { color: #E8A074; }
+.alt-nav { color: #FBFAF8; text-decoration: none; transition: color 140ms ease; }
+.alt-nav:hover { color: #E8A074; }
+.alt-listrow { transition: background 180ms ease; }
+.alt-listrow:hover { background: #1A1714; }
+.alt-seg { font-family: inherit; transition: background 260ms ease, color 260ms ease, transform 130ms ease, min-height 320ms ease, min-width 320ms ease; }
+.alt-seg:active { transform: scale(0.93); transition-duration: 70ms; }
+.alt-marquee { overflow: hidden; }
+.alt-marquee-track { display: flex; width: max-content; animation: alt-scroll 32s linear infinite; }
+@keyframes alt-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+/* Two identical keyframes: alternating the name restarts the fade on every language swap. */
+@keyframes alt-swap-a { from { opacity: 0.28; } to { opacity: 1; } }
+@keyframes alt-swap-b { from { opacity: 0.28; } to { opacity: 1; } }
+/* Frosted glass on a dark ground: a lit edge does the work a shadow does in light themes. */
+.alt-glass {
+  background: rgba(255, 255, 255, 0.055);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 12px 30px rgba(0, 0, 0, 0.42);
+  transition: background 180ms ease, border-color 180ms ease;
+}
+.alt-glass:hover { background: rgba(255, 255, 255, 0.09); border-color: rgba(255, 255, 255, 0.19); }
+.alt-pill {
+  display: inline-flex; align-items: center; gap: 8px; border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
+  backdrop-filter: blur(12px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+.alt-glass-dark {
+  background: rgba(255, 255, 255, 0.055);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  transition: background 180ms ease;
+}
+.alt-glass-dark:hover { background: rgba(255, 255, 255, 0.09); }
+.alt-pill-dark {
+  display: inline-flex; align-items: center; gap: 8px; border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
+  backdrop-filter: blur(12px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+.alt-glass-btn {
+  background: rgba(178, 60, 20, 0.2);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  backdrop-filter: blur(16px) saturate(150%);
+  border: 1px solid rgba(201, 119, 91, 0.4);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 10px 26px rgba(0, 0, 0, 0.4);
+  transition: background 180ms ease, border-color 180ms ease, box-shadow 180ms ease, transform 130ms ease, min-height 320ms ease, padding 320ms ease;
+}
+.alt-glass-btn:hover {
+  background: rgba(178, 60, 20, 0.3);
+  border-color: rgba(201, 119, 91, 0.62);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 16px 36px rgba(0, 0, 0, 0.5);
+  transform: translateY(-2px);
+}
+.alt-glass-btn:active {
+  background: rgba(178, 60, 20, 0.4);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  transform: translateY(1px) scale(0.985);
+  transition-duration: 70ms;
+}
+.alt-btn-glass-dark {
+  background: rgba(255, 255, 255, 0.07);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  backdrop-filter: blur(16px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  transition: background 180ms ease, border-color 180ms ease, transform 130ms ease;
+}
+.alt-btn-glass-dark:hover { background: rgba(255, 255, 255, 0.14); border-color: rgba(255, 255, 255, 0.3); transform: translateY(-2px); }
+.alt-btn-glass-dark:active { background: rgba(255, 255, 255, 0.2); transform: translateY(1px) scale(0.985); transition-duration: 70ms; }
+.alt-outline {
+  background: rgba(255, 255, 255, 0.035);
+  -webkit-backdrop-filter: blur(12px) saturate(130%);
+  backdrop-filter: blur(12px) saturate(130%);
+  transition: border-color 180ms ease, background 180ms ease, transform 130ms ease, min-height 320ms ease, padding 320ms ease;
+}
+.alt-outline:hover { border-color: #6B625A; background: rgba(255, 255, 255, 0.08); transform: translateY(-2px); }
+.alt-outline:active { background: rgba(255, 255, 255, 0.14); transform: translateY(1px) scale(0.985); transition-duration: 70ms; }
+.alt-cta-light { transition: background 180ms ease, box-shadow 180ms ease, transform 130ms ease; }
+.alt-cta-light:hover { background: #E8E4DD; color: #121110; box-shadow: 0 14px 30px rgba(0, 0, 0, 0.5); transform: translateY(-2px); }
+.alt-cta-light:active { background: #DDD7CD; box-shadow: none; transform: translateY(1px) scale(0.985); transition-duration: 70ms; }
+.alt-glass-btn:focus-visible, .alt-outline:focus-visible, .alt-seg:focus-visible, .alt-nav:focus-visible,
+.alt-cta-light:focus-visible, .alt-btn-glass-dark:focus-visible { outline: 2px solid #D4794F; outline-offset: 3px; }
+/* Heading scale. Desktop is the base; the two queries below retune phone and tablet. */
+.alt-h1 { margin: 0 0 32px; font-size: clamp(38px, 5.4vw, 78px); line-height: 1.04; letter-spacing: -0.035em; }
+.alt-h2 { margin: 0 0 48px; font-size: clamp(34px, 3.4vw, 46px); line-height: 1.15; letter-spacing: -0.025em; }
+.alt-h2-wide { margin: 0 0 28px; font-size: clamp(34px, 4.6vw, 64px); line-height: 1.08; letter-spacing: -0.03em; }
+@media (max-width: 1024px) {
+  .alt-h1 { font-size: clamp(33px, 5.2vw, 56px); }
+  .alt-h2 { margin-bottom: 40px; font-size: clamp(28px, 4.2vw, 35px); }
+  .alt-h2-wide { font-size: clamp(30px, 5vw, 46px); }
+}
+@media (max-width: 560px) {
+  .alt-h1 { margin-bottom: 24px; font-size: clamp(27px, 7.6vw, 32px); line-height: 1.08; letter-spacing: -0.028em; }
+  .alt-h2 { margin-bottom: 30px; font-size: clamp(23px, 6.4vw, 27px); line-height: 1.2; letter-spacing: -0.018em; }
+  .alt-h2-wide { margin-bottom: 22px; font-size: clamp(25px, 7vw, 30px); line-height: 1.14; letter-spacing: -0.018em; }
+}
+.alt-flow { transform-origin: 50% 50%; }
+.alt-par { will-change: transform; }
+.alt-drawer { position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 70; pointer-events: none; }
+.alt-drawer-open { pointer-events: auto; }
+.alt-scrim {
+  position: absolute; top: 0; right: 0; bottom: 0; left: 0; margin: 0; padding: 0; border: 0;
+  cursor: pointer; background: rgba(8, 7, 6, 0); transition: background 340ms ease;
+}
+.alt-drawer-open .alt-scrim { background: rgba(8, 7, 6, 0.62); }
+.alt-panel {
+  position: absolute; top: 0; right: 0; height: 100%; width: min(330px, 84%);
+  display: flex; flex-direction: column; gap: 8px; padding: 22px;
+  background: rgba(18, 17, 16, 0.88);
+  -webkit-backdrop-filter: blur(26px) saturate(160%);
+  backdrop-filter: blur(26px) saturate(160%);
+  border-left: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: -24px 0 60px rgba(0, 0, 0, 0.55);
+  transform: translateX(104%);
+  transition: transform 380ms cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+.alt-drawer-open .alt-panel { transform: translateX(0); }
+.alt-drawerlink { color: #FBFAF8; text-decoration: none; border-radius: 10px; transition: background 160ms ease, color 160ms ease; }
+.alt-drawerlink:hover { background: rgba(255, 255, 255, 0.07); color: #FBFAF8; }
+.alt-iconbtn { font-family: inherit; cursor: pointer; transition: background 160ms ease, border-color 160ms ease, transform 130ms ease, min-height 320ms ease, padding 320ms ease; }
+.alt-header [data-seg-group] { transition: padding 320ms ease; }
+.alt-iconbtn:hover { background: rgba(255, 255, 255, 0.1); border-color: rgba(255, 255, 255, 0.26); }
+.alt-iconbtn:active { transform: scale(0.94); transition-duration: 70ms; }
+.alt-iconbtn:focus-visible { outline: 2px solid #D4794F; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .alt-panel, .alt-scrim { transition: none; } }
+.alt-aos-up, .alt-aos-zoom, .alt-aos-fade { opacity: 0; }
+.alt-aos-up.alt-aos-in { animation: alt-rise-up 860ms cubic-bezier(0.16, 0.84, 0.3, 1) both; }
+.alt-aos-zoom.alt-aos-in { animation: alt-rise-zoom 900ms cubic-bezier(0.16, 0.84, 0.3, 1) both; }
+.alt-aos-fade.alt-aos-in { animation: alt-rise-fade 980ms ease both; }
+@keyframes alt-rise-up { from { opacity: 0; transform: translateY(34px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes alt-rise-zoom { from { opacity: 0; transform: scale(0.93); } to { opacity: 1; transform: scale(1); } }
+@keyframes alt-rise-fade { from { opacity: 0; } to { opacity: 1; } }
+.alt-aos-in:nth-child(2) { animation-delay: 95ms; }
+.alt-aos-in:nth-child(3) { animation-delay: 190ms; }
+.alt-aos-in:nth-child(4) { animation-delay: 285ms; }
+.alt-aos-in:nth-child(5) { animation-delay: 380ms; }
+.alt-online {
+  position: absolute; right: 3px; bottom: 3px; width: 17px; height: 17px;
+  border-radius: 999px; background: #2BC98E; border: 3px solid #17221E;
+  animation: alt-glow 2.8s ease-in-out infinite;
+}
+@keyframes alt-glow {
+  0%, 100% { box-shadow: 0 0 0 3px rgba(43, 201, 142, 0.18), 0 0 11px 2px rgba(43, 201, 142, 0.5); }
+  50% { box-shadow: 0 0 0 6px rgba(43, 201, 142, 0.08), 0 0 20px 5px rgba(43, 201, 142, 0.9); }
+}
+.alt-dot-live { display: inline-block; width: 9px; height: 9px; border-radius: 999px; background: #2BC98E; box-shadow: 0 0 10px 2px rgba(43, 201, 142, 0.65); }
+.alt-header {
+  background: rgba(18, 17, 16, 0.68);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  backdrop-filter: blur(22px) saturate(160%);
+  border-bottom: 0;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
+  transition: background 320ms ease, border-color 320ms ease, box-shadow 320ms ease, padding 320ms ease;
+}
+.alt-navbar {
+  border: 1px solid transparent;
+  transition: max-width 340ms cubic-bezier(0.22, 0.61, 0.36, 1), padding 340ms ease,
+              border-radius 340ms ease, background 340ms ease, border-color 340ms ease, box-shadow 340ms ease;
+}
+/* Scrolled: the bar itself disappears and the contents ride in a pill. */
+.alt-header.alt-shrunk {
+  background: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: none;
+  padding: 12px clamp(12px, 3vw, 24px) 0;
+}
+.alt-header.alt-shrunk .alt-navbar {
+  max-width: 1020px;
+  padding: 7px 8px 7px 20px;
+  border-radius: 999px;
+  background: rgba(18, 17, 16, 0.74);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  backdrop-filter: blur(22px) saturate(160%);
+  border-color: rgba(255, 255, 255, 0.13);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 14px 34px rgba(0, 0, 0, 0.5);
+}
+/* Controls keep one size in both states; only the bar around them changes. */
+@media (prefers-reduced-motion: reduce) {
+  .alt-header, .alt-navbar { transition: none; }
+  .alt-header .alt-outline, .alt-header .alt-iconbtn, .alt-header .alt-seg, .alt-header [data-seg-group] { transition: none; }
+}
+@media (max-width: 560px) {
+  .alt-wordtag { display: none; }
+  .alt-menulabel { display: none; }
+  .alt-header.alt-shrunk { padding: 8px 10px 0; }
+  .alt-header.alt-shrunk .alt-navbar { padding: 8px 12px; border-radius: 22px; }
+}
+.alt-dots { background-image: radial-gradient(rgba(251, 250, 248, 0.09) 1px, transparent 1px); background-size: 22px 22px; }
+@media (prefers-reduced-motion: reduce) {
+  .alt-swap { animation: none !important; }
+  .alt-flow { opacity: 1 !important; transform: none !important; }
+  .alt-par { transform: none !important; }
+  .alt-aos-up, .alt-aos-zoom, .alt-aos-fade { opacity: 1; animation: none !important; }
+  .alt-online { animation: none; box-shadow: 0 0 0 3px rgba(43, 201, 142, 0.18); }
+  .alt-marquee-track { animation: none; }
+  .alt-glass-btn:hover, .alt-outline:hover, .alt-cta-light:hover, .alt-btn-glass-dark:hover,
+  .alt-glass-btn:active, .alt-outline:active, .alt-cta-light:active, .alt-btn-glass-dark:active, .alt-seg:active { transform: none; }
+}
+
+/* --- added for the standalone build --- */
+.alt-ico-close { display: none; }
+.alt-menu-is-open .alt-ico-open { display: none; }
+.alt-menu-is-open .alt-ico-close { display: inline-flex; }
+.alt-swap-a { animation: alt-swap-a 360ms ease-out both; }
+.alt-swap-b { animation: alt-swap-b 360ms ease-out both; }
+.alt-skip {
+  position: absolute; left: -9999px; top: 0; z-index: 100;
+  padding: 12px 18px; border-radius: 0 0 10px 0; background: #FBFAF8; color: #121110;
+  font-size: 14px; text-decoration: none;
+}
+.alt-skip:focus { left: 0; color: #121110; }
+@media (prefers-reduced-motion: reduce) { .alt-swap-a, .alt-swap-b { animation: none; } }
