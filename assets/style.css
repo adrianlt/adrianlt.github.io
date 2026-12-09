@@ -105,7 +105,7 @@ a:hover { color: #E8A074; }
   .alt-h2-wide { margin-bottom: 22px; font-size: clamp(25px, 7vw, 30px); line-height: 1.14; letter-spacing: -0.018em; }
 }
 .alt-flow { transform-origin: 50% 50%; }
-.alt-par { will-change: transform; }
+.alt-par { will-change: transform, opacity; }
 .alt-drawer { position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 70; pointer-events: none; }
 .alt-drawer-open { pointer-events: auto; }
 .alt-scrim {
@@ -204,6 +204,20 @@ a:hover { color: #E8A074; }
   .alt-statv { font-size: 17px; }
   .alt-statl { font-size: 11px; }
 }
+.alt-client {
+  position: relative; overflow: hidden; display: flex; flex-direction: column;
+  justify-content: flex-end; min-height: 196px; border-radius: 12px;
+  padding: clamp(24px, 2.6vw, 32px);
+  transition: transform 220ms cubic-bezier(0.22, 0.61, 0.36, 1), border-color 220ms ease;
+}
+.alt-client:hover { transform: translateY(-4px); border-color: rgba(255, 255, 255, 0.22); }
+.alt-client-no {
+  position: absolute; top: -18px; right: 10px; pointer-events: none;
+  font-family: 'Bricolage Grotesque', 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: clamp(88px, 9vw, 124px); font-weight: 800; line-height: 1;
+  letter-spacing: -0.05em; color: rgba(251, 250, 248, 0.045);
+}
+@media (prefers-reduced-motion: reduce) { .alt-client:hover { transform: none; } }
 .alt-headctl { display: none; }
 .alt-drawerctl { display: flex; flex-direction: column; }
 @media (min-width: 768px) {

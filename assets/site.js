@@ -204,16 +204,31 @@
         el.style.opacity = cur.k.toFixed(3);
         el.style.transform = 'translateY(' + cur.dy.toFixed(2) + 'px) scale(' + (0.972 + 0.028 * cur.k).toFixed(4) + ')';
       });
-      layers.forEach(function (el) {
+      // The light fields orbit rather than merely drift: each one rides a point on an
+      // imaginary globe turning behind the page, rising as you scroll, swelling as it
+      // comes toward you, then shrinking and sinking as it passes round the back.
+      layers.forEach(function (el, idx) {
         var r = el.getBoundingClientRect();
-        var speed = parseFloat(el.getAttribute('data-par')) || 0;
-        // Negative speed makes the field lag the page, which is what reads as depth.
-        var shift = ((r.top + r.height / 2 - vh / 2) / vh) * speed;
+        var reach = Math.abs(parseFloat(el.getAttribute('data-par')) || 0);
         var cur = held.get(el);
-        if (!cur) { cur = { dy: shift }; held.set(el, cur); }
-        cur.dy += (shift - cur.dy) * EASE_RATE;
-        if (Math.abs(shift - cur.dy) > 0.25) moving = true;
-        el.style.transform = 'translate3d(0,' + cur.dy.toFixed(2) + 'px,0)';
+        if (!cur) {
+          var base = parseFloat(el.style.opacity || '1');
+          // phase keeps the fields from turning in lockstep
+          cur = { dy: 0, k: 1, o: base, base: base, phase: idx * 1.9 };
+          held.set(el, cur);
+        }
+        var turned = (vh / 2 - (r.top + r.height / 2)) / vh;   // screens travelled
+        var a = turned * Math.PI * 1.15 + cur.phase;           // about half a turn per screen
+        var face = 0.5 + 0.5 * Math.sin(a);                    // 1 facing us, 0 behind
+        var dy = -Math.cos(a) * reach;
+        var k = 0.8 + 0.34 * face;
+        var o = cur.base * (0.45 + 0.55 * face);
+        if (Math.abs(dy - cur.dy) > 0.25 || Math.abs(k - cur.k) > 0.002 || Math.abs(o - cur.o) > 0.004) moving = true;
+        cur.dy += (dy - cur.dy) * EASE_RATE;
+        cur.k += (k - cur.k) * EASE_RATE;
+        cur.o += (o - cur.o) * EASE_RATE;
+        el.style.transform = 'translate3d(0,' + cur.dy.toFixed(2) + 'px,0) scale(' + cur.k.toFixed(4) + ')';
+        el.style.opacity = cur.o.toFixed(3);
       });
       aos.forEach(function (el) {
         if (el.classList.contains('alt-aos-in')) return;
