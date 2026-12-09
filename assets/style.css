@@ -189,6 +189,19 @@ a:hover { color: #E8A074; }
   .alt-header, .alt-navbar { transition: none; }
   .alt-header .alt-iconbtn { transition: none; }
 }
+.alt-statgrid {
+  display: grid; justify-content: start; gap: 14px 14px; padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  grid-template-columns: repeat(3, minmax(0, auto));
+}
+.alt-statv { margin: 0 0 4px; font-size: 19px; font-weight: 700; letter-spacing: -0.015em; }
+.alt-statl { margin: 0; font-size: 12px; color: #A79F96; }
+@media (max-width: 620px) {
+  /* three columns only just fit here, so the figures step down rather than clip */
+  .alt-statgrid { gap: 12px 10px; }
+  .alt-statv { font-size: 17px; }
+  .alt-statl { font-size: 11px; }
+}
 .alt-headctl { display: none; }
 .alt-drawerctl { display: flex; flex-direction: column; }
 @media (min-width: 768px) {
