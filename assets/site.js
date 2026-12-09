@@ -9,7 +9,7 @@
   var root = document.getElementById('alt-root');
   var htmlEl = document.documentElement;
   var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var lang = 'id';
+  var lang = 'en';
 
   function each(sel, fn) {
     var n = document.querySelectorAll(sel);
@@ -245,7 +245,7 @@
   /* ------------------------------------------------------ start up */
   var saved = null;
   try { saved = localStorage.getItem('alt-lang'); } catch (err) {}
-  if (saved === 'en') applyLang('en', false);
+  if (saved === 'id') applyLang('id', false);
   else { paintClock(); window.requestAnimationFrame(placeHighlight); }
   setInterval(paintClock, 30000);
 })();

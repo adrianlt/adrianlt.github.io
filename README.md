@@ -17,14 +17,15 @@ sitemap.xml           satu URL
 
 ## Dua bahasa
 
-Bahasa Indonesia ditulis langsung di `index.html`, jadi mesin pencari membacanya tanpa
-menjalankan JavaScript. Bahasa Inggris disimpan sebagai kamus di `assets/site.js` dan
-ditukar saat pengunjung menekan EN. Pilihannya disimpan di `localStorage`.
+Bahasa Inggris adalah bahasa default dan ditulis langsung di `index.html`, jadi mesin
+pencari membacanya tanpa menjalankan JavaScript. Bahasa Indonesia disimpan sebagai kamus
+di `assets/site.js` dan ditukar saat pengunjung menekan ID. Pilihannya disimpan di
+`localStorage`, jadi kunjungan berikutnya mengingat pilihan terakhir.
 
 Untuk mengubah teks, sunting dua tempat:
 
-- Indonesia — langsung di `index.html`
-- Inggris — di objek `DICT` pada baris pertama `assets/site.js`
+- Inggris — langsung di `index.html`
+- Indonesia — di objek `DICT` pada baris pertama `assets/site.js`
 
 Setiap elemen yang bisa diterjemahkan punya atribut `data-i18n` berisi kunci kamusnya,
 misal `data-i18n="services.0.title"`. Atribut seperti `alt` dan `aria-label` memakai

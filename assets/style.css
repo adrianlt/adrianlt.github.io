@@ -115,7 +115,7 @@ a:hover { color: #E8A074; }
 .alt-drawer-open .alt-scrim { background: rgba(8, 7, 6, 0.62); }
 .alt-panel {
   position: absolute; top: 0; right: 0; height: 100%; width: min(330px, 84%);
-  display: flex; flex-direction: column; gap: 8px; padding: 22px;
+  display: flex; flex-direction: column; gap: 8px; padding: 84px 22px 22px;
   background: rgba(18, 17, 16, 0.88);
   -webkit-backdrop-filter: blur(26px) saturate(160%);
   backdrop-filter: blur(26px) saturate(160%);
@@ -215,6 +215,7 @@ a:hover { color: #E8A074; }
 }
 
 /* --- added for the standalone build --- */
+.alt-ico-open { display: inline-flex; }
 .alt-ico-close { display: none; }
 .alt-menu-is-open .alt-ico-open { display: none; }
 .alt-menu-is-open .alt-ico-close { display: inline-flex; }
