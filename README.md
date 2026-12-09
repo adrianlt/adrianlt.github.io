@@ -32,17 +32,17 @@ misal `data-i18n="services.0.title"`. Atribut seperti `alt` dan `aria-label` mem
 
 ## Deploy ke GitHub Pages
 
-1. Buat repository bernama `<username>.github.io` (atau repository biasa).
+1. Buat repository bernama `adrianlt.github.io` (atau repository biasa).
 2. Unggah seluruh isi folder ini ke akar repository.
 3. Settings → Pages → Source: Deploy from a branch → `main` / `(root)`.
-4. Situs aktif di `https://<username>.github.io`.
+4. Situs aktif di `https://adrianlt.github.io`.
 
 ### Memakai domain sendiri
 
 1. Settings → Pages → Custom domain → isi domain Anda, Save.
 2. Di penyedia DNS, untuk apex domain buat empat A record ke
    `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`.
-   Untuk www, buat CNAME ke `<username>.github.io`.
+   Untuk www, buat CNAME ke `adrianlt.github.io`.
 3. Tunggu DNS menyebar, lalu centang **Enforce HTTPS**.
 
 Setelah domainnya aktif, ganti alamat lama di tiga tempat:
