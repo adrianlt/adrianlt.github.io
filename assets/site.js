@@ -76,7 +76,8 @@
   /* --------------------------------------- the sliding ID / EN mark
      Fills one pill completely and flips the text colours underneath. */
   function moveHighlightTo(target) {
-    var group = document.querySelector('[data-seg-group]');
+    if (!target) return;
+    var group = target.closest('[data-seg-group]');   // header and drawer each have one
     var mark = group && group.querySelector('[data-seg-ind]');
     if (!mark || !target) return;
     mark.style.width = target.offsetWidth + 'px';
@@ -88,12 +89,12 @@
     }
   }
   function placeHighlight() {
-    var group = document.querySelector('[data-seg-group]');
-    moveHighlightTo(group && group.querySelector('[data-seg][data-active="true"]'));
+    each('[data-seg-group]', function (group) {
+      moveHighlightTo(group.querySelector('[data-seg][data-active="true"]'));
+    });
   }
 
-  var segGroup = document.querySelector('[data-seg-group]');
-  if (segGroup) {
+  each('[data-seg-group]', function (segGroup) {
     segGroup.addEventListener('mousemove', function (ev) {
       var x = ev.clientX - segGroup.getBoundingClientRect().left;
       var pills = segGroup.querySelectorAll('[data-seg]');
@@ -111,7 +112,7 @@
       var b = ev.target.closest ? ev.target.closest('[data-seg]') : null;
       if (b) applyLang(b.getAttribute('data-lang'), true);
     });
-  }
+  });
   window.addEventListener('resize', placeHighlight, { passive: true });
 
   /* ------------------------------------------------------- drawer */

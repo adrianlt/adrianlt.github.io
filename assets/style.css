@@ -189,8 +189,16 @@ a:hover { color: #E8A074; }
   .alt-header, .alt-navbar { transition: none; }
   .alt-header .alt-iconbtn { transition: none; }
 }
-@media (max-width: 560px) {
+.alt-headctl { display: none; }
+.alt-drawerctl { display: flex; flex-direction: column; }
+@media (min-width: 768px) {
+  .alt-headctl { display: flex; }
+  .alt-drawerctl { display: none; }
+}
+@media (max-width: 1023px) {
   .alt-wordtag { display: none; }
+}
+@media (max-width: 560px) {
   .alt-header.alt-shrunk { padding: 8px 10px 0; }
   .alt-header.alt-shrunk .alt-navbar { padding: 8px 12px; border-radius: 22px; }
 }
