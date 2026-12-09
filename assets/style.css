@@ -128,7 +128,6 @@ a:hover { color: #E8A074; }
 .alt-drawerlink { color: #FBFAF8; text-decoration: none; border-radius: 10px; transition: background 160ms ease, color 160ms ease; }
 .alt-drawerlink:hover { background: rgba(255, 255, 255, 0.07); color: #FBFAF8; }
 .alt-iconbtn { font-family: inherit; cursor: pointer; transition: background 160ms ease, border-color 160ms ease, transform 130ms ease, min-height 320ms ease, padding 320ms ease; }
-.alt-header [data-seg-group] { transition: padding 320ms ease; }
 .alt-iconbtn:hover { background: rgba(255, 255, 255, 0.1); border-color: rgba(255, 255, 255, 0.26); }
 .alt-iconbtn:active { transform: scale(0.94); transition-duration: 70ms; }
 .alt-iconbtn:focus-visible { outline: 2px solid #D4794F; outline-offset: 3px; }
@@ -188,11 +187,10 @@ a:hover { color: #E8A074; }
 /* Controls keep one size in both states; only the bar around them changes. */
 @media (prefers-reduced-motion: reduce) {
   .alt-header, .alt-navbar { transition: none; }
-  .alt-header .alt-outline, .alt-header .alt-iconbtn, .alt-header .alt-seg, .alt-header [data-seg-group] { transition: none; }
+  .alt-header .alt-iconbtn { transition: none; }
 }
 @media (max-width: 560px) {
   .alt-wordtag { display: none; }
-  .alt-menulabel { display: none; }
   .alt-header.alt-shrunk { padding: 8px 10px 0; }
   .alt-header.alt-shrunk .alt-navbar { padding: 8px 12px; border-radius: 22px; }
 }
