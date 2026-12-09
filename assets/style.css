@@ -221,7 +221,18 @@ a:hover { color: #E8A074; }
   .alt-header.alt-shrunk .alt-navbar {
     max-width: 640px; padding: 5px 6px 5px 14px; border-radius: 999px;
   }
-  .alt-header.alt-shrunk .alt-iconbtn { min-height: 34px !important; padding: 0 12px !important; }
+  .alt-header.alt-shrunk .alt-iconbtn { min-height: 34px !important; padding: 0 !important; }
+  /* Menu is icon only here: no label, no box, and a glyph big enough to read at a glance. */
+  .alt-menulabel { display: none; }
+  .alt-header .alt-iconbtn {
+    gap: 0 !important;
+    min-width: 44px;
+    padding: 0 !important;
+    background: transparent !important;
+    border-color: transparent !important;
+  }
+  .alt-header .alt-iconbtn:hover { background: transparent !important; border-color: transparent !important; }
+  .alt-header .alt-iconbtn svg { width: 25px; height: 25px; stroke-width: 2.1; }
   .alt-header.alt-shrunk .alt-outline { min-height: 34px !important; padding: 0 13px !important; }
   .alt-header.alt-shrunk [data-seg-group] { padding: 2px !important; }
   .alt-header.alt-shrunk .alt-seg { min-height: 28px !important; min-width: 36px !important; }
