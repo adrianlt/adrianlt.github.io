@@ -206,7 +206,7 @@ a:hover { color: #E8A074; }
 }
 .alt-client {
   position: relative; overflow: hidden; display: flex; flex-direction: column;
-  justify-content: flex-end; min-height: 196px; border-radius: 12px;
+  justify-content: flex-start; gap: 18px; min-height: 196px; border-radius: 12px;
   padding: clamp(24px, 2.6vw, 32px);
   transition: transform 220ms cubic-bezier(0.22, 0.61, 0.36, 1), border-color 220ms ease;
 }
