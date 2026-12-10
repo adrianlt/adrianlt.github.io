@@ -271,6 +271,13 @@ a:hover { color: #E8A074; }
   .alt-header.alt-shrunk [data-seg-group] { padding: 2px !important; }
   .alt-header.alt-shrunk .alt-seg { min-height: 28px !important; min-width: 36px !important; }
 }
+/* The light field spans the document, so each glow drifts past a section border instead of stopping at it. */
+.alt-field { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.alt-field > .alt-par { position: absolute; pointer-events: none; }
+@media (max-width: 700px) {
+  /* a wide blur is the costly part on a phone, and at this width the layers are mostly off-screen anyway */
+  .alt-field > .alt-par { filter: blur(58px) !important; }
+}
 .alt-dots { background-image: radial-gradient(rgba(251, 250, 248, 0.09) 1px, transparent 1px); background-size: 22px 22px; }
 @media (prefers-reduced-motion: reduce) {
   .alt-swap { animation: none !important; }
