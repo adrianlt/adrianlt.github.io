@@ -112,17 +112,27 @@ a:hover { color: #E8A074; }
   position: absolute; top: 0; right: 0; bottom: 0; left: 0; margin: 0; padding: 0; border: 0;
   cursor: pointer; background: rgba(8, 7, 6, 0); transition: background 340ms ease;
 }
-.alt-drawer-open .alt-scrim { background: rgba(8, 7, 6, 0.62); }
+/* lighter than before: the page has to stay visible through the glass for it to read as glass */
+.alt-drawer-open .alt-scrim { background: rgba(8, 7, 6, 0.44); }
 .alt-panel {
-  position: absolute; top: 0; right: 0; height: 100%; width: min(330px, 84%);
-  display: flex; flex-direction: column; gap: 8px; padding: 84px 22px 22px;
-  background: rgba(18, 17, 16, 0.88);
-  -webkit-backdrop-filter: blur(26px) saturate(160%);
-  backdrop-filter: blur(26px) saturate(160%);
-  border-left: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow: -24px 0 60px rgba(0, 0, 0, 0.55);
-  transform: translateX(104%);
+  /* Inset on every side, and clear of the 70px header, so the whole pane and its corners stay visible. */
+  position: absolute; top: 80px; right: 12px; bottom: 12px; width: min(330px, 84%);
+  display: flex; flex-direction: column; gap: 8px; padding: 22px 20px 20px;
+  /* A faint diagonal sheen over a thin tint is what reads as glass; the blur alone does not. */
+  background:
+    linear-gradient(152deg, rgba(255, 255, 255, 0.115), rgba(255, 255, 255, 0.02) 46%, rgba(255, 255, 255, 0.075)),
+    rgba(20, 18, 16, 0.5);
+  -webkit-backdrop-filter: blur(34px) saturate(185%);
+  backdrop-filter: blur(34px) saturate(185%);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 22px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), -30px 0 70px rgba(0, 0, 0, 0.5);
+  transform: translateX(calc(100% + 20px));
   transition: transform 380ms cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  /* with no blur to separate it, the tint alone would leave the page legible through the pane */
+  .alt-panel { background: rgba(20, 18, 16, 0.95); }
 }
 .alt-drawer-open .alt-panel { transform: translateX(0); }
 .alt-drawerlink { color: #FBFAF8; text-decoration: none; border-radius: 10px; transition: background 160ms ease, color 160ms ease; }
