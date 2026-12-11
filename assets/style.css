@@ -173,7 +173,7 @@ a:hover { color: #E8A074; }
 }
 .alt-navbar {
   /* Sizing lives here, not inline, so the scrolled state can actually override it. */
-  max-width: 1180px; margin: 0 auto; padding: 12px clamp(20px, 5vw, 64px);
+  max-width: 1180px; margin: 0 auto; padding: 12px clamp(26px, 6vw, 64px);
   border: 1px solid transparent;
   transition: max-width 340ms cubic-bezier(0.22, 0.61, 0.36, 1), padding 340ms ease,
               border-radius 340ms ease, background 340ms ease, border-color 340ms ease, box-shadow 340ms ease;
@@ -200,6 +200,18 @@ a:hover { color: #E8A074; }
 @media (prefers-reduced-motion: reduce) {
   .alt-header, .alt-navbar { transition: none; }
   .alt-header .alt-iconbtn { transition: none; }
+}
+/* The hero's two columns; the sizes live here so the tablet rule below can reach them. */
+.alt-herorow { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 48px; }
+.alt-herotext { flex: 3 1 500px; min-width: 0; }
+.alt-herocard { flex: 2 1 340px; min-width: 0; }
+@media (min-width: 768px) and (max-width: 1100px) {
+  /* A tablet is wide enough for the card to sit beside the pills rather than drop below them.
+     The heading still spans the full width above, so the card never comes up level with it. */
+  .alt-herorow { flex-wrap: nowrap; gap: 24px; }
+  .alt-herotext { flex: 1 1 auto; }
+  .alt-herocard { flex: 0 0 330px; }
+  .alt-upcard { max-width: none; }
 }
 .alt-upcard {
   /* once the hero stacks, the column goes full width; the card keeps the banner's proportions instead */
