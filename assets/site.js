@@ -259,7 +259,8 @@
           held.set(el, cur);
         }
         var turned = (vh / 2 - (r.top + r.height / 2)) / vh;   // screens travelled
-        var a = turned * Math.PI * 1.15 + cur.phase;           // about half a turn per screen
+        cur.turned = turned;                                   // the drift below reuses it
+        var a = turned * Math.PI * 1.15 + cur.phase + spin();  // about half a turn per screen
         var face = 0.5 + 0.5 * Math.sin(a);                    // 1 facing us, 0 behind
         var dy = -Math.cos(a) * reach;
         var k = 0.8 + 0.34 * face;
@@ -279,10 +280,40 @@
       return moving;
     };
 
+    // A turn of its own, about five minutes a lap: felt rather than watched.
+    var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var born = Date.now();
+    var spin = function () { return calm ? 0 : (Date.now() - born) / 1000 * 0.021; };
+    // Idle frames touch nothing but the six transforms: no layout is read, so this stays cheap.
+    var drift = function () {
+      layers.forEach(function (el) {
+        var cur = held.get(el);
+        if (!cur) return;
+        var a = (cur.turned || 0) * Math.PI * 1.15 + cur.phase + spin();
+        var face = 0.5 + 0.5 * Math.sin(a);
+        var reach = Math.abs(parseFloat(el.getAttribute('data-par')) || 0);
+        cur.dy = -Math.cos(a) * reach;
+        cur.k = 0.8 + 0.34 * face;
+        cur.o = cur.base * (0.45 + 0.55 * face);
+        el.style.transform = 'translate3d(0,' + cur.dy.toFixed(2) + 'px,0) scale(' + cur.k.toFixed(4) + ')';
+        el.style.opacity = cur.o.toFixed(3);
+      });
+    };
+    var idleFrame = 0;
     var tick = function () {
+      if (document.hidden) { window.requestAnimationFrame(tick); return; }
       var moving = step();
-      if (moving || Date.now() - lastMove < 600) window.requestAnimationFrame(tick);
-      else running = false;        // idle until the next scroll
+      if (moving || Date.now() - lastMove < 600) {
+        window.requestAnimationFrame(tick);
+      } else if (calm) {
+        running = false;           // nothing to keep alive when the reader asked for stillness
+      } else {
+        // At rest, a third of the frames is plenty for a turn this slow.
+        running = true;
+        idleFrame += 1;
+        if (idleFrame % 3 === 0) drift();
+        window.requestAnimationFrame(tick);
+      }
     };
     var onFlow = function () {
       lastMove = Date.now();

@@ -372,6 +372,36 @@ a:hover { color: #E8A074; }
   /* a wide blur is the costly part on a phone, and at this width the layers are mostly off-screen anyway */
   .alt-field > .alt-par { filter: blur(58px) !important; }
 }
+/* ---- Idle motion: what keeps moving while the page sits still ---- */
+@keyframes alt-ring-breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.04); } }
+.alt-upring {
+  transform-box: view-box; transform-origin: 200px 200px;
+  animation: alt-ring-breathe 9s ease-in-out infinite;
+}
+/* negative delays start each ring mid-cycle, so the set never pulses as one */
+.alt-upring:nth-of-type(2) { animation-duration: 11.5s; animation-delay: -2.6s; }
+.alt-upring:nth-of-type(3) { animation-duration: 14s; animation-delay: -5.4s; }
+.alt-upring:nth-of-type(4) { animation-duration: 16.5s; animation-delay: -8.1s; }
+@keyframes alt-bloom-breathe {
+  0%, 100% { opacity: 0.48; transform: scale(1); }
+  50% { opacity: 0.64; transform: scale(1.055); }
+}
+@keyframes alt-bloom-breathe-light {
+  0%, 100% { opacity: 0.3; transform: scale(1); }
+  50% { opacity: 0.41; transform: scale(1.05); }
+}
+.alt-client-glow { animation: alt-bloom-breathe 7.5s ease-in-out infinite; }
+.alt-client:nth-child(2) .alt-client-glow { animation-duration: 9.4s; animation-delay: -3.1s; }
+.alt-client:nth-child(3) .alt-client-glow { animation-duration: 11.2s; animation-delay: -6.2s; }
+.alt-light .alt-client-glow { animation-name: alt-bloom-breathe-light; }
+/* a running animation outranks the hover rule, so hovering hands the glow back to it */
+.alt-client:hover .alt-client-glow { animation: none; }
+@keyframes alt-twinkle {
+  0%, 100% { opacity: 1; transform: rotate(0deg) scale(1); }
+  50% { opacity: 0.45; transform: rotate(45deg) scale(0.82); }
+}
+/* only the section labels: the marquee's own sparks already travel with the strip */
+.alt-pill .alt-spark, .alt-pill-dark .alt-spark { transform-box: fill-box; transform-origin: 50% 50%; animation: alt-twinkle 5.5s ease-in-out infinite; }
 .alt-dots { background-image: radial-gradient(rgba(251, 250, 248, 0.09) 1px, transparent 1px); background-size: 22px 22px; }
 @media (prefers-reduced-motion: reduce) {
   .alt-swap { animation: none !important; }
@@ -380,6 +410,7 @@ a:hover { color: #E8A074; }
   .alt-aos-up, .alt-aos-zoom, .alt-aos-fade { opacity: 1; animation: none !important; }
   .alt-online { animation: none; box-shadow: 0 0 0 3px rgba(43, 201, 142, 0.18); }
   .alt-marquee-track { animation: none; }
+  .alt-upring, .alt-client-glow, .alt-pill .alt-spark, .alt-pill-dark .alt-spark { animation: none !important; }
   .alt-glass-btn:hover, .alt-outline:hover, .alt-cta-light:hover, .alt-btn-glass-dark:hover,
   .alt-glass-btn:active, .alt-outline:active, .alt-cta-light:active, .alt-btn-glass-dark:active, .alt-seg:active { transform: none; }
 }
