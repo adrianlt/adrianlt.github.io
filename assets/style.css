@@ -67,6 +67,10 @@ a:hover { color: #E8A074; }
 .alt-light .alt-upstatus, .alt-light .alt-uplink { color: #0B7D54; }
 .alt-light .alt-dot-live { background: #0E8F5F; box-shadow: 0 0 10px 2px rgba(14, 143, 95, 0.4); }
 /* The light field would read as smudges over paper; multiply turns it into a wash instead. */
+/* On paper a card needs a little lift; on a dark field it would only muddy the surface. */
+.alt-light .alt-glass, .alt-light .alt-glass-dark { box-shadow: 0 1px 2px rgba(60, 50, 40, 0.05), 0 6px 16px rgba(60, 50, 40, 0.06); }
+.alt-light .alt-client:hover, .alt-light .alt-glass:hover { box-shadow: 0 2px 4px rgba(60, 50, 40, 0.07), 0 12px 26px rgba(60, 50, 40, 0.09); }
+.alt-light .alt-pill, .alt-light .alt-pill-dark, .alt-light .alt-outline { box-shadow: 0 1px 2px rgba(60, 50, 40, 0.05); }
 .alt-light .alt-field { opacity: 0.3; mix-blend-mode: multiply; }
 @supports not (backdrop-filter: blur(1px)) {
   .alt-light .alt-panel { background: rgba(250, 248, 245, 0.97); }
@@ -235,8 +239,7 @@ a:hover { color: #E8A074; }
   -webkit-backdrop-filter: blur(22px) saturate(160%);
   backdrop-filter: blur(22px) saturate(160%);
   border-bottom: 0;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
-  transition: background 320ms ease, border-color 320ms ease, box-shadow 320ms ease, padding 320ms ease;
+  transition: background 320ms ease, border-color 320ms ease, padding 320ms ease;
 }
 .alt-navbar {
   /* Sizing lives here, not inline, so the scrolled state can actually override it. */
