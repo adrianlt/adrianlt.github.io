@@ -1,63 +1,109 @@
 *, *::before, *::after { box-sizing: border-box; }
 html, body { scroll-behavior: smooth; }
 section[id] { scroll-margin-top: 96px; }
-body { margin: 0; background: #0F1316; -webkit-font-smoothing: antialiased; }
-a { color: #3FBF91; }
+body { margin: 0; background: #121110; -webkit-font-smoothing: antialiased; }
+a { color: #D4794F; }
 a:hover { color: #E8A074; }
 /* ---- Colour tokens, so a colour is named once and used by name. ---- */
-.alt-t-strong { color: #EEF2F4; }
-.alt-t-body { color: #BFC9CF; }
-.alt-t-mute { color: #96A2A9; }
-.alt-line-t { border-top: 1px solid #252D33; }
-.alt-line-b { border-bottom: 1px solid #252D33; }
-.alt-line-a { border: 1px solid #252D33; }
-.alt-line-2 { border: 1px solid #353F46; }
-.alt-line-soft { border-top: 1px solid rgba(238, 242, 244, 0.12); }
+.alt-t-strong { color: #FBFAF8; }
+.alt-t-body { color: #C6BFB7; }
+.alt-t-mute { color: #A79F96; }
+.alt-line-t { border-top: 1px solid #2E2A26; }
+.alt-line-b { border-bottom: 1px solid #2E2A26; }
+.alt-line-a { border: 1px solid #2E2A26; }
+.alt-line-2 { border: 1px solid #3A352F; }
+.alt-line-soft { border-top: 1px solid rgba(251, 250, 248, 0.12); }
 /* background-color, not the shorthand: .alt-dots paints its texture with background-image */
-.alt-surf-1 { background-color: rgba(22, 27, 31, 0.58); }
-.alt-surf-2 { background-color: rgba(22, 27, 31, 0.55); }
-.alt-swap { min-height: 100vh; background: #0F1316; }
+.alt-surf-1 { background-color: rgba(26, 23, 20, 0.58); }
+.alt-surf-2 { background-color: rgba(28, 23, 19, 0.55); }
+.alt-swap { min-height: 100vh; background: #121110; }
 .alt-nav { text-decoration: none; transition: color 140ms ease; }
 .alt-nav:hover { color: #E8A074; }
 .alt-listrow { transition: background 180ms ease; }
-.alt-listrow:hover { background: #161B1F; }
+.alt-listrow:hover { background: #1A1714; }
 .alt-seg { font-family: inherit; transition: background 260ms ease, color 260ms ease, transform 130ms ease, min-height 320ms ease, min-width 320ms ease; }
 .alt-seg:active { transform: scale(0.93); transition-duration: 70ms; }
-
+.alt-marquee { overflow: hidden; }
+.alt-marquee-track { display: flex; width: max-content; animation: alt-scroll 32s linear infinite; }
+@keyframes alt-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 /* Two identical keyframes: alternating the name restarts the fade on every language swap. */
-
+@keyframes alt-swap-a { from { opacity: 0.28; } to { opacity: 1; } }
+@keyframes alt-swap-b { from { opacity: 0.28; } to { opacity: 1; } }
 /* Frosted glass on a dark ground: a lit edge does the work a shadow does in light themes. */
 .alt-glass {
   background: rgba(255, 255, 255, 0.055);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(18px) saturate(140%);
   border: 1px solid rgba(255, 255, 255, 0.11);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 12px 30px rgba(0, 0, 0, 0.42);
   transition: background 180ms ease, border-color 180ms ease;
 }
 .alt-glass:hover { background: rgba(255, 255, 255, 0.09); border-color: rgba(255, 255, 255, 0.19); }
-
+.alt-pill {
+  display: inline-flex; align-items: center; gap: 8px; border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
+  backdrop-filter: blur(12px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+.alt-glass-dark {
+  background: rgba(255, 255, 255, 0.055);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  transition: background 180ms ease;
+}
+.alt-glass-dark:hover { background: rgba(255, 255, 255, 0.09); }
+.alt-pill-dark {
+  display: inline-flex; align-items: center; gap: 8px; border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
+  backdrop-filter: blur(12px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+.alt-glass-btn {
+  background: rgba(178, 60, 20, 0.2);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  backdrop-filter: blur(16px) saturate(150%);
+  border: 1px solid rgba(201, 119, 91, 0.4);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 10px 26px rgba(0, 0, 0, 0.4);
+  transition: background 180ms ease, border-color 180ms ease, box-shadow 180ms ease, transform 130ms ease, min-height 320ms ease, padding 320ms ease;
+}
+.alt-glass-btn:hover {
+  background: rgba(178, 60, 20, 0.3);
+  border-color: rgba(201, 119, 91, 0.62);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 16px 36px rgba(0, 0, 0, 0.5);
+  transform: translateY(-2px);
+}
+.alt-glass-btn:active {
+  background: rgba(178, 60, 20, 0.4);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  transform: translateY(1px) scale(0.985);
+  transition-duration: 70ms;
+}
+.alt-btn-glass-dark {
+  background: rgba(255, 255, 255, 0.07);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  backdrop-filter: blur(16px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  transition: background 180ms ease, border-color 180ms ease, transform 130ms ease;
+}
+.alt-btn-glass-dark:hover { background: rgba(255, 255, 255, 0.14); border-color: rgba(255, 255, 255, 0.3); transform: translateY(-2px); }
+.alt-btn-glass-dark:active { background: rgba(255, 255, 255, 0.2); transform: translateY(1px) scale(0.985); transition-duration: 70ms; }
 .alt-outline {
   background: rgba(255, 255, 255, 0.035);
+  -webkit-backdrop-filter: blur(12px) saturate(130%);
+  backdrop-filter: blur(12px) saturate(130%);
   transition: border-color 180ms ease, background 180ms ease, transform 130ms ease, min-height 320ms ease, padding 320ms ease;
 }
 .alt-outline:hover { border-color: #6B625A; background: rgba(255, 255, 255, 0.08); transform: translateY(-2px); }
 .alt-outline:active { background: rgba(255, 255, 255, 0.14); transform: translateY(1px) scale(0.985); transition-duration: 70ms; }
-/* The one action on the page, and the only thing wearing the accent. */
-.alt-cta { background: #3FBF91; color: #0C1512; border: 1px solid #3FBF91; }
-.alt-cta svg { stroke: currentColor; fill: none; }
-.alt-cta:hover { background: #55CFA3; border-color: #55CFA3; transform: translateY(-2px); }
-.alt-cta:active { transform: translateY(1px) scale(0.985); transition-duration: 70ms; }
-.alt-cta-light { transition: background 180ms ease, transform 130ms ease; }
-.alt-cta-light:hover { background: #E8E4DD; color: #0F1316; transform: translateY(-2px); }
-.alt-cta-light:active { background: #DDD7CD; transform: translateY(1px) scale(0.985); transition-duration: 70ms; }
+.alt-cta-light { transition: background 180ms ease, box-shadow 180ms ease, transform 130ms ease; }
+.alt-cta-light:hover { background: #E8E4DD; color: #121110; box-shadow: 0 14px 30px rgba(0, 0, 0, 0.5); transform: translateY(-2px); }
+.alt-cta-light:active { background: #DDD7CD; box-shadow: none; transform: translateY(1px) scale(0.985); transition-duration: 70ms; }
 .alt-glass-btn:focus-visible, .alt-outline:focus-visible, .alt-seg:focus-visible, .alt-nav:focus-visible,
-.alt-cta-light:focus-visible, .alt-btn-glass-dark:focus-visible { outline: 2px solid #3FBF91; outline-offset: 3px; }
+.alt-cta-light:focus-visible, .alt-btn-glass-dark:focus-visible { outline: 2px solid #D4794F; outline-offset: 3px; }
 /* Heading scale. Desktop is the base; the two queries below retune phone and tablet. */
-/* Finish: nothing people tap is smaller than a thumb. */
-/* Finish: nothing people tap is shorter than a thumb on a phone. */
-.alt-skip, .alt-iconbtn, .alt-uplink, .alt-drawerctl .alt-seg { min-height: 44px; }
-.alt-uplink { display: inline-flex; align-items: center; }
-#kontak a, footer a { display: inline-flex; align-items: center; min-height: 44px; }
-.alt-mark { background: rgba(63, 191, 145, 0.2); -webkit-box-decoration-break: clone; box-decoration-break: clone; padding: 0.04em 0.14em; }
-::selection { background: rgba(63, 191, 145, 0.3); color: #EEF2F4; }
 .alt-h1 { margin: 0 0 32px; font-size: clamp(38px, 5.4vw, 78px); line-height: 1.04; letter-spacing: -0.035em; }
 .alt-h2 { margin: 0 0 48px; font-size: clamp(34px, 3.4vw, 46px); line-height: 1.15; letter-spacing: -0.025em; }
 .alt-h2-wide { margin: 0 0 28px; font-size: clamp(34px, 4.6vw, 64px); line-height: 1.08; letter-spacing: -0.03em; }
@@ -71,45 +117,69 @@ a:hover { color: #E8A074; }
   .alt-h2 { margin-bottom: 30px; font-size: clamp(23px, 6.4vw, 27px); line-height: 1.2; letter-spacing: -0.018em; }
   .alt-h2-wide { margin-bottom: 22px; font-size: clamp(25px, 7vw, 30px); line-height: 1.14; letter-spacing: -0.018em; }
 }
-
+.alt-flow { transform-origin: 50% 50%; }
+.alt-par { will-change: transform, opacity; }
 .alt-drawer { position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 70; pointer-events: none; }
 .alt-drawer-open { pointer-events: auto; }
 .alt-scrim {
   position: absolute; top: 0; right: 0; bottom: 0; left: 0; margin: 0; padding: 0; border: 0;
-  cursor: pointer; background: rgba(6, 9, 11, 0); transition: background 340ms ease;
+  cursor: pointer; background: rgba(8, 7, 6, 0); transition: background 340ms ease;
 }
 /* lighter than before: the page has to stay visible through the glass for it to read as glass */
-.alt-drawer-open .alt-scrim { background: rgba(6, 9, 11, 0.44); }
+.alt-drawer-open .alt-scrim { background: rgba(8, 7, 6, 0.44); }
 .alt-panel {
   /* Inset on every side, and clear of the 70px header, so the whole pane and its corners stay visible. */
   position: absolute; top: 80px; right: 12px; bottom: 12px; width: min(330px, 84%);
   display: flex; flex-direction: column; gap: 8px; padding: 22px 20px 20px;
   /* A faint diagonal sheen over a thin tint is what reads as glass; the blur alone does not. */
-  background: #161B1F;
+  background:
+    linear-gradient(152deg, rgba(255, 255, 255, 0.115), rgba(255, 255, 255, 0.02) 46%, rgba(255, 255, 255, 0.075)),
+    rgba(20, 18, 16, 0.5);
+  -webkit-backdrop-filter: blur(34px) saturate(185%);
+  backdrop-filter: blur(34px) saturate(185%);
   border: 1px solid rgba(255, 255, 255, 0.15);
   border-radius: 22px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), -30px 0 70px rgba(0, 0, 0, 0.5);
   transform: translateX(calc(100% + 20px));
   transition: transform 380ms cubic-bezier(0.22, 0.61, 0.36, 1);
 }
-
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  /* with no blur to separate it, the tint alone would leave the page legible through the pane */
+  .alt-panel { background: rgba(20, 18, 16, 0.95); }
+}
 .alt-drawer-open .alt-panel { transform: translateX(0); }
-.alt-drawerlink { color: #EEF2F4; text-decoration: none; border-radius: 10px; transition: background 160ms ease, color 160ms ease; }
-.alt-drawerlink:hover { background: rgba(255, 255, 255, 0.07); color: #EEF2F4; }
+.alt-drawerlink { color: #FBFAF8; text-decoration: none; border-radius: 10px; transition: background 160ms ease, color 160ms ease; }
+.alt-drawerlink:hover { background: rgba(255, 255, 255, 0.07); color: #FBFAF8; }
 .alt-iconbtn { font-family: inherit; cursor: pointer; transition: background 160ms ease, border-color 160ms ease, transform 130ms ease, min-height 320ms ease, padding 320ms ease; }
 .alt-iconbtn:hover { background: rgba(255, 255, 255, 0.1); border-color: rgba(255, 255, 255, 0.26); }
 .alt-iconbtn:active { transform: scale(0.94); transition-duration: 70ms; }
-.alt-iconbtn:focus-visible { outline: 2px solid #3FBF91; outline-offset: 3px; }
+.alt-iconbtn:focus-visible { outline: 2px solid #D4794F; outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { .alt-panel, .alt-scrim { transition: none; } }
-
+.alt-aos-up, .alt-aos-zoom, .alt-aos-fade { opacity: 0; }
+.alt-aos-up.alt-aos-in { animation: alt-rise-up 860ms cubic-bezier(0.16, 0.84, 0.3, 1) both; }
+.alt-aos-zoom.alt-aos-in { animation: alt-rise-zoom 900ms cubic-bezier(0.16, 0.84, 0.3, 1) both; }
+.alt-aos-fade.alt-aos-in { animation: alt-rise-fade 980ms ease both; }
+@keyframes alt-rise-up { from { opacity: 0; transform: translateY(34px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes alt-rise-zoom { from { opacity: 0; transform: scale(0.93); } to { opacity: 1; transform: scale(1); } }
+@keyframes alt-rise-fade { from { opacity: 0; } to { opacity: 1; } }
+.alt-aos-in:nth-child(2) { animation-delay: 95ms; }
+.alt-aos-in:nth-child(3) { animation-delay: 190ms; }
+.alt-aos-in:nth-child(4) { animation-delay: 285ms; }
+.alt-aos-in:nth-child(5) { animation-delay: 380ms; }
 .alt-online {
   position: absolute; right: 3px; bottom: 3px; width: 17px; height: 17px;
-  border-radius: 999px; background: #3FBF91; border: 3px solid #17221E;
- 
+  border-radius: 999px; background: #2BC98E; border: 3px solid #17221E;
+  animation: alt-glow 2.8s ease-in-out infinite;
 }
-
-.alt-dot-live { display: inline-block; width: 9px; height: 9px; border-radius: 999px; background: #3FBF91; }
+@keyframes alt-glow {
+  0%, 100% { box-shadow: 0 0 0 3px rgba(43, 201, 142, 0.18), 0 0 11px 2px rgba(43, 201, 142, 0.5); }
+  50% { box-shadow: 0 0 0 6px rgba(43, 201, 142, 0.08), 0 0 20px 5px rgba(43, 201, 142, 0.9); }
+}
+.alt-dot-live { display: inline-block; width: 9px; height: 9px; border-radius: 999px; background: #2BC98E; box-shadow: 0 0 10px 2px rgba(43, 201, 142, 0.65); }
 .alt-header {
-  background: rgba(15, 19, 22, 0.68);
+  background: rgba(18, 17, 16, 0.68);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  backdrop-filter: blur(22px) saturate(160%);
   border-bottom: 0;
   transition: background 320ms ease, border-color 320ms ease, padding 320ms ease;
 }
@@ -118,18 +188,23 @@ a:hover { color: #E8A074; }
   max-width: 1180px; margin: 0 auto; padding: 12px clamp(26px, 6vw, 64px);
   border: 1px solid transparent;
   transition: max-width 340ms cubic-bezier(0.22, 0.61, 0.36, 1), padding 340ms ease,
-              border-radius 340ms ease, background 340ms ease, border-color 340ms ease;
+              border-radius 340ms ease, background 340ms ease, border-color 340ms ease, box-shadow 340ms ease;
 }
 /* Scrolled: the bar itself disappears and the contents ride in a pill. */
 .alt-header.alt-shrunk {
   background: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: none;
   padding: 12px clamp(12px, 3vw, 24px) 0;
 }
 .alt-header.alt-shrunk .alt-navbar {
   max-width: 1020px;
   padding: 7px 8px 7px 20px;
   border-radius: 999px;
-  background: rgba(15, 19, 22, 0.74);
+  background: rgba(18, 17, 16, 0.74);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  backdrop-filter: blur(22px) saturate(160%);
   border-color: transparent;
 }
 /* Controls keep one size in both states; only the bar around them changes. */
@@ -156,25 +231,25 @@ a:hover { color: #E8A074; }
 /* Upwork card in the hero: the same badge, split credentials and footer the LinkedIn banner carries. */
 .alt-upbadge {
   display: inline-block; margin-bottom: 7px; padding: 4px 11px; border-radius: 999px;
-  background: #2F6F4F; font-family: 'Syne', system-ui, sans-serif;
+  background: #0E7A00; font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
   font-size: 11px; font-weight: 700; letter-spacing: 0.012em; color: #FFFFFF;
 }
 .alt-upname {
   margin: 0 0 4px; display: flex; align-items: center; gap: 8px;
-  font-family: 'Syne', system-ui, sans-serif;
-  font-size: 21px; font-weight: 700; letter-spacing: -0.02em; color: #EEF2F4;
+  font-family: 'Bricolage Grotesque', 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 21px; font-weight: 700; letter-spacing: -0.02em; color: #FBFAF8;
 }
-.alt-upmeta { margin: 0; font-size: 13px; color: #96A2A9; }
+.alt-upmeta { margin: 0; font-size: 13px; color: #A79F96; }
 .alt-upsplit {
   display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between;
   gap: 12px 18px; padding-top: 18px; border-top: 1px solid rgba(255, 255, 255, 0.12);
 }
 .alt-uprows { display: flex; flex-direction: column; gap: 11px; }
-.alt-uprow { margin: 0; display: flex; align-items: center; gap: 11px; font-size: 14px; font-weight: 600; color: #EEF2F4; }
-.alt-upstatus { margin: 0; display: flex; align-items: center; gap: 9px; font-size: 14px; font-weight: 600; color: #3FBF91; }
+.alt-uprow { margin: 0; display: flex; align-items: center; gap: 11px; font-size: 14px; font-weight: 600; color: #FBFAF8; }
+.alt-upstatus { margin: 0; display: flex; align-items: center; gap: 9px; font-size: 14px; font-weight: 600; color: #2BC98E; }
 .alt-upfootrow { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 9px 16px; }
-.alt-upfoot { margin: 0; font-size: 13px; color: #96A2A9; }
-.alt-uplink { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 500; color: #3FBF91; text-decoration: none; }
+.alt-upfoot { margin: 0; font-size: 13px; color: #A79F96; }
+.alt-uplink { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 500; color: #2BC98E; text-decoration: none; }
 .alt-uplink:hover { text-decoration: underline; }
 @media (max-width: 560px) {
   /* the name is the first thing to crowd on a narrow card, so it steps down alone */
@@ -187,7 +262,12 @@ a:hover { color: #E8A074; }
   padding: clamp(24px, 2.6vw, 32px);
   transition: transform 220ms cubic-bezier(0.22, 0.61, 0.36, 1), border-color 220ms ease;
 }
-
+.alt-client-glow {
+  position: absolute; top: -104px; left: -76px; width: 330px; height: 330px;
+  pointer-events: none; opacity: 0.55;
+  transition: opacity 220ms ease, transform 220ms cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+.alt-client:hover .alt-client-glow { opacity: 0.85; transform: scale(1.08); }
 .alt-client:hover { transform: translateY(-4px); border-color: rgba(255, 255, 255, 0.22); }
 @media (prefers-reduced-motion: reduce) { .alt-client:hover { transform: none; } }
 .alt-headctl { display: none; }
@@ -225,26 +305,46 @@ a:hover { color: #E8A074; }
   .alt-header.alt-shrunk .alt-seg { min-height: 28px !important; min-width: 36px !important; }
 }
 /* The light field spans the document, so each glow drifts past a section border instead of stopping at it. */
-
+.alt-field { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.alt-field > .alt-par { position: absolute; pointer-events: none; }
 @media (max-width: 700px) {
   /* a wide blur is the costly part on a phone, and at this width the layers are mostly off-screen anyway */
-
+  .alt-field > .alt-par { filter: blur(58px) !important; }
 }
 /* ---- Idle motion: what keeps moving while the page sits still ---- */
-
+@keyframes alt-ring-breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.04); } }
+.alt-upring {
+  transform-box: view-box; transform-origin: 200px 200px;
+  animation: alt-ring-breathe 9s ease-in-out infinite;
+}
 /* negative delays start each ring mid-cycle, so the set never pulses as one */
-
+.alt-upring:nth-of-type(2) { animation-duration: 11.5s; animation-delay: -2.6s; }
+.alt-upring:nth-of-type(3) { animation-duration: 14s; animation-delay: -5.4s; }
+.alt-upring:nth-of-type(4) { animation-duration: 16.5s; animation-delay: -8.1s; }
+@keyframes alt-bloom-breathe {
+  0%, 100% { opacity: 0.48; transform: scale(1); }
+  50% { opacity: 0.64; transform: scale(1.055); }
+}
+.alt-client-glow { animation: alt-bloom-breathe 7.5s ease-in-out infinite; }
+.alt-client:nth-child(2) .alt-client-glow { animation-duration: 9.4s; animation-delay: -3.1s; }
+.alt-client:nth-child(3) .alt-client-glow { animation-duration: 11.2s; animation-delay: -6.2s; }
 /* a running animation outranks the hover rule, so hovering hands the glow back to it */
-
+.alt-client:hover .alt-client-glow { animation: none; }
+@keyframes alt-twinkle {
+  0%, 100% { opacity: 1; transform: rotate(0deg) scale(1); }
+  50% { opacity: 0.45; transform: rotate(45deg) scale(0.82); }
+}
 /* only the section labels: the marquee's own sparks already travel with the strip */
-
-/* A dot tile, drawn as an SVG rather than a gradient, so the audit grep stays clean. */
-.alt-dots { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22'%3E%3Ccircle cx='1' cy='1' r='1' fill='%23EEF2F4' fill-opacity='.09'/%3E%3C/svg%3E"); background-size: 22px 22px; }
+.alt-pill .alt-spark, .alt-pill-dark .alt-spark { transform-box: fill-box; transform-origin: 50% 50%; animation: alt-twinkle 5.5s ease-in-out infinite; }
+.alt-dots { background-image: radial-gradient(rgba(251, 250, 248, 0.09) 1px, transparent 1px); background-size: 22px 22px; }
 @media (prefers-reduced-motion: reduce) {
   .alt-swap { animation: none !important; }
-
-  .alt-online { animation: none; }
-
+  .alt-flow { opacity: 1 !important; transform: none !important; }
+  .alt-par { transform: none !important; }
+  .alt-aos-up, .alt-aos-zoom, .alt-aos-fade { opacity: 1; animation: none !important; }
+  .alt-online { animation: none; box-shadow: 0 0 0 3px rgba(43, 201, 142, 0.18); }
+  .alt-marquee-track { animation: none; }
+  .alt-upring, .alt-client-glow, .alt-pill .alt-spark, .alt-pill-dark .alt-spark { animation: none !important; }
   .alt-glass-btn:hover, .alt-outline:hover, .alt-cta-light:hover, .alt-btn-glass-dark:hover,
   .alt-glass-btn:active, .alt-outline:active, .alt-cta-light:active, .alt-btn-glass-dark:active, .alt-seg:active { transform: none; }
 }
