@@ -104,6 +104,14 @@ a:hover { color: #E8A074; }
 .alt-glass-btn:focus-visible, .alt-outline:focus-visible, .alt-seg:focus-visible, .alt-nav:focus-visible,
 .alt-cta-light:focus-visible, .alt-btn-glass-dark:focus-visible { outline: 2px solid #D4794F; outline-offset: 3px; }
 /* Heading scale. Desktop is the base; the two queries below retune phone and tablet. */
+@media (min-width: 1024px) {
+  /* Only where a screen is wider than it is tall: the hero takes the first view and
+ centres in it, so the slack sits above and below rather than all underneath.
+ On a phone the content is already taller than the screen, so this would do nothing
+ but risk a gap. */
+  .alt-hero { min-height: 90vh; display: flex; align-items: center; }
+  .alt-hero > div { width: 100%; }
+}
 .alt-h1 { margin: 0 0 32px; font-size: clamp(38px, 5.4vw, 78px); line-height: 1.04; letter-spacing: -0.035em; }
 .alt-h2 { margin: 0 0 48px; font-size: clamp(34px, 3.4vw, 46px); line-height: 1.15; letter-spacing: -0.025em; }
 .alt-h2-wide { margin: 0 0 28px; font-size: clamp(34px, 4.6vw, 64px); line-height: 1.08; letter-spacing: -0.03em; }
