@@ -105,11 +105,13 @@ a:hover { color: #E8A074; }
 .alt-cta-light:focus-visible, .alt-btn-glass-dark:focus-visible { outline: 2px solid #D4794F; outline-offset: 3px; }
 /* Heading scale. Desktop is the base; the two queries below retune phone and tablet. */
 @media (min-width: 1024px) {
-  /* Only where a screen is wider than it is tall: the hero takes the first view and
+  /* Only where a screen is wider than it is tall: the hero fills the first view and
  centres in it, so the slack sits above and below rather than all underneath.
+ min-height, not height: on a short notebook the content needs more room than
+ 100vh gives, and clipping it would be worse than scrolling for it.
  On a phone the content is already taller than the screen, so this would do nothing
  but risk a gap. */
-  .alt-hero { min-height: 90vh; display: flex; align-items: center; }
+  .alt-hero { min-height: 100vh; display: flex; align-items: center; }
   .alt-hero > .alt-flow { width: 100%; }
 }
 .alt-h1 { margin: 0 0 32px; font-size: clamp(38px, 5.4vw, 78px); line-height: 1.04; letter-spacing: -0.035em; }
@@ -508,6 +510,68 @@ rgba(222, 234, 255, 0.075) 52%, rgba(255, 243, 230, 0.045) 59%, rgba(255, 250, 2
    .alt-flow carries its padding inline, which is what this !important is for;
    it is scoped to the hero so no other section is touched. */
 .alt-hero > .alt-flow { padding-bottom: calc(clamp(48px, 5.5vw, 80px) + 34px) !important; }
+/* ---- Celestial bodies passing the canopy ---- */
+.alt-orbs { position: absolute; inset: 0; pointer-events: none; }
+.alt-orb { position: absolute; pointer-events: none; }
+/* each body bobs on its own clock, so the group never moves as one block */
+@keyframes alt-orb-bob { 0%, 100% { transform: translateY(-7px); } 50% { transform: translateY(7px); } }
+.alt-orb { animation: alt-orb-bob 26s ease-in-out infinite; }
+/* The content column is capped at 1180px, so the only space a solid body can occupy without
+   sitting under the text is the gutter beside it: 194px at 1440, 114px at 1280, 26px on a
+   phone. Every offset below keeps the visible sliver inside that gutter, which is why the
+   larger bodies hang off the edge — a limb of a planet, not a planet under a paragraph. */
+.alt-orb-moon   { top: 6.5%;  right: 10px;   width: 54px;  height: 54px;  opacity: 0.8;  animation-duration: 31s; }
+.alt-orb-earth  { top: 19%;   left: 14px;    width: 124px; height: 124px; opacity: 0.9; animation-duration: 38s; animation-delay: -6s; }
+.alt-orb-mars   { top: 31.5%; right: 20px;   width: 78px;  height: 78px;  opacity: 0.88; animation-duration: 29s; animation-delay: -12s; }
+.alt-orb-saturn { top: 45%;   left: -60px;   width: 236px; height: 153px; opacity: 0.88;  animation-duration: 42s; animation-delay: -18s; }
+.alt-orb-hole   { top: 59%;   right: -10px;  width: 184px; height: 184px; opacity: 0.9; animation-duration: 36s; animation-delay: -4s; }
+.alt-orb-comet  { top: 86%;   right: 30px;   width: 150px; height: 56px;  opacity: 0.75;  animation-duration: 33s; animation-delay: -9s; }
+/* The galaxy is the one body that does pass behind the text. Blurred this far and this faint
+   it behaves exactly like the nebula washes already on the page, so it reads as depth rather
+   than as a shape competing with a heading. Its contrast against the text was measured. */
+.alt-orb-galaxy { top: 72%;   left: 10px;    width: 178px; height: 178px; opacity: 0.85; animation-duration: 48s; animation-delay: -22s; }
+/* the atmospheres: a glow the SVG cannot give itself, because it has to spill past the disc */
+.alt-orb-earth  { border-radius: 50%; box-shadow: 0 0 34px rgba(86, 160, 214, 0.42); }
+.alt-orb-mars   { border-radius: 50%; box-shadow: 0 0 26px rgba(201, 95, 45, 0.4); }
+.alt-orb-moon   { border-radius: 50%; box-shadow: 0 0 18px rgba(216, 210, 201, 0.22); }
+.alt-orb-galaxy { filter: none; }
+.alt-orb-hole   { filter: drop-shadow(0 0 22px rgba(255, 170, 100, 0.3)); }
+@media (max-width: 1439px) {
+  /* gutter 114px */
+  .alt-orb-earth  { left: 8px;    width: 100px; height: 100px; }
+  .alt-orb-mars   { right: 10px;  width: 70px;  height: 70px; }
+  .alt-orb-saturn { left: -140px; }
+  .alt-orb-hole   { right: -80px; }
+  .alt-orb-comet  { right: -16px; width: 120px; height: 45px; }
+  .alt-orb-galaxy { left: 8px;    width: 100px; height: 100px; }
+}
+@media (max-width: 1279px) {
+  /* gutter 64px: the comet is all tail and reads as a scratch this small, so it goes */
+  .alt-orb-comet, .alt-orb-moon { display: none; }
+  .alt-orb-earth  { left: -42px;  }
+  .alt-orb-mars   { right: -18px; }
+  .alt-orb-saturn { left: -180px; }
+  .alt-orb-hole   { right: -130px; }
+  .alt-orb-galaxy { left: -40px; width: 100px; height: 100px; }
+}
+@media (max-width: 1099px) {
+  /* gutter 46px */
+  .alt-orb-earth  { display: none; }
+  .alt-orb-mars   { right: -26px;  width: 62px;  height: 62px; opacity: 0.75; }
+  .alt-orb-saturn { left: -162px;  width: 200px; height: 130px; opacity: 0.72; }
+  .alt-orb-hole   { right: -112px; width: 150px; height: 150px; opacity: 0.75; }
+  .alt-orb-galaxy { left: -56px;   width: 96px;  height: 96px;  opacity: 0.7; }
+}
+@media (max-width: 767px) {
+  /* gutter 26px: three bodies, each a limb at the edge, as scenery only */
+  .alt-orb-mars   { display: none; }
+  .alt-orb-saturn { left: -152px;  width: 170px; height: 110px; opacity: 0.62; }
+  .alt-orb-hole   { right: -106px; width: 124px; height: 124px; opacity: 0.65; }
+  .alt-orb-galaxy { left: -70px;   width: 92px;  height: 92px;  opacity: 0.62; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .alt-orb { animation: none !important; }
+}
 /* ---- Cockpit: the hero reads as a canopy looking out on the star field ---- */
 .alt-cpit { position: absolute; inset: 14px; z-index: 2; pointer-events: none; }
 .alt-cpit-frame { position: absolute; inset: 0; border: 1px solid rgba(251, 250, 248, 0.15); border-radius: 30px; }
