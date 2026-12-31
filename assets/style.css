@@ -13,9 +13,34 @@ a:hover { color: #E8A074; }
 .alt-line-a { border: 1px solid #2E2A26; }
 .alt-line-2 { border: 1px solid #3A352F; }
 .alt-line-soft { border-top: 1px solid rgba(251, 250, 248, 0.12); }
-/* background-color, not the shorthand: .alt-dots paints its texture with background-image */
-.alt-surf-1 { background-color: rgba(26, 23, 20, 0.58); }
-.alt-surf-2 { background-color: rgba(28, 23, 19, 0.55); }
+/* ---- Section glass ----
+   These three bands used to be a flat tint laid over the sky. As real glass they blur what
+   passes behind them instead of merely dimming it, so a planet under a section still reads
+   through the pane. The tint that remains is only what the text needs to stay legible. */
+.alt-surf-1 {
+  background-color: rgba(21, 19, 16, 0.40);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  backdrop-filter: blur(20px) saturate(150%);
+}
+.alt-surf-2 {
+  background-color: rgba(23, 19, 16, 0.38);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  backdrop-filter: blur(22px) saturate(150%);
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  /* without blur the tint alone has to carry the contrast, so it goes nearly solid */
+  .alt-surf-1 { background-color: rgba(21, 19, 16, 0.92); }
+  .alt-surf-2 { background-color: rgba(23, 19, 16, 0.92); }
+}
+@media (max-width: 767px) {
+  /* A full-width backdrop blur is the expensive kind on a phone, so it is lighter here.
+     Less blur means more of the sky comes through, which costs contrast, so the tint
+     takes up the slack: the terracotta body text is the tightest on the page at 5.85:1
+     even against bare background, and it has to stay above 4.5:1. */
+  .alt-surf-1, .alt-surf-2 { -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
+  .alt-surf-1 { background-color: rgba(19, 17, 15, 0.62); }
+  .alt-surf-2 { background-color: rgba(20, 17, 15, 0.6); }
+}
 .alt-swap { min-height: 100vh; background: #121110; }
 .alt-nav { text-decoration: none; transition: color 140ms ease; }
 .alt-nav:hover { color: #E8A074; }
@@ -510,67 +535,70 @@ rgba(222, 234, 255, 0.075) 52%, rgba(255, 243, 230, 0.045) 59%, rgba(255, 250, 2
    .alt-flow carries its padding inline, which is what this !important is for;
    it is scoped to the hero so no other section is touched. */
 .alt-hero > .alt-flow { padding-bottom: calc(clamp(48px, 5.5vw, 80px) + 34px) !important; }
-/* ---- Celestial bodies passing the canopy ---- */
+/* ---- Celestial bodies ----
+   Photographic assets, lazy-loaded: every one of them sits below the fold, so none of them
+   is allowed to hold up the first paint. */
 .alt-orbs { position: absolute; inset: 0; pointer-events: none; }
 .alt-orb { position: absolute; pointer-events: none; }
-/* each body bobs on its own clock, so the group never moves as one block */
+.alt-orb img { display: block; width: 100%; height: auto; }
+/* An anchor is a zero-height marker sitting in the flow just before a section, so the body
+   it carries follows that section instead of a fixed percentage of the page. It paints
+   under the section, which is glass, so the body shows through blurred. */
+.alt-anchor { position: relative; z-index: 0; height: 0; }
+.alt-anchor > .alt-orb { left: 50%; transform: translateX(-50%); }
 @keyframes alt-orb-bob { 0%, 100% { transform: translateY(-7px); } 50% { transform: translateY(7px); } }
+@keyframes alt-orb-bob-mid { 0%, 100% { transform: translate(-50%, -8px); } 50% { transform: translate(-50%, 8px); } }
 .alt-orb { animation: alt-orb-bob 26s ease-in-out infinite; }
-/* The content column is capped at 1180px, so the only space a solid body can occupy without
-   sitting under the text is the gutter beside it: 194px at 1440, 114px at 1280, 26px on a
-   phone. Every offset below keeps the visible sliver inside that gutter, which is why the
-   larger bodies hang off the edge — a limb of a planet, not a planet under a paragraph. */
-.alt-orb-moon   { top: 6.5%;  right: 10px;   width: 54px;  height: 54px;  opacity: 0.8;  animation-duration: 31s; }
-.alt-orb-earth  { top: 19%;   left: 14px;    width: 124px; height: 124px; opacity: 0.9; animation-duration: 38s; animation-delay: -6s; }
-.alt-orb-mars   { top: 31.5%; right: 20px;   width: 78px;  height: 78px;  opacity: 0.88; animation-duration: 29s; animation-delay: -12s; }
-.alt-orb-saturn { top: 45%;   left: -60px;   width: 236px; height: 153px; opacity: 0.88;  animation-duration: 42s; animation-delay: -18s; }
-.alt-orb-hole   { top: 59%;   right: -10px;  width: 184px; height: 184px; opacity: 0.9; animation-duration: 36s; animation-delay: -4s; }
-.alt-orb-comet  { top: 86%;   right: 30px;   width: 150px; height: 56px;  opacity: 0.75;  animation-duration: 33s; animation-delay: -9s; }
-/* The galaxy is the one body that does pass behind the text. Blurred this far and this faint
-   it behaves exactly like the nebula washes already on the page, so it reads as depth rather
-   than as a shape competing with a heading. Its contrast against the text was measured. */
-.alt-orb-galaxy { top: 72%;   left: 10px;    width: 178px; height: 178px; opacity: 0.85; animation-duration: 48s; animation-delay: -22s; }
-/* the atmospheres: a glow the SVG cannot give itself, because it has to spill past the disc */
-.alt-orb-earth  { border-radius: 50%; box-shadow: 0 0 34px rgba(86, 160, 214, 0.42); }
-.alt-orb-mars   { border-radius: 50%; box-shadow: 0 0 26px rgba(201, 95, 45, 0.4); }
-.alt-orb-moon   { border-radius: 50%; box-shadow: 0 0 18px rgba(216, 210, 201, 0.22); }
-.alt-orb-galaxy { filter: none; }
-.alt-orb-hole   { filter: drop-shadow(0 0 22px rgba(255, 170, 100, 0.3)); }
+.alt-anchor > .alt-orb { animation-name: alt-orb-bob-mid; }
+
+/* --- in the gutter beside the content column --- */
+.alt-orb-moon   { top: 6.5%;  right: 14px;  width: 74px;  opacity: 0.85; animation-duration: 31s; }
+.alt-orb-earth  { top: 19%;   left: 10px;   width: 178px; opacity: 0.95; animation-duration: 38s; animation-delay: -6s; }
+.alt-orb-mars   { top: 31.5%; right: 16px;  width: 118px; opacity: 0.92; animation-duration: 29s; animation-delay: -12s; }
+.alt-orb-hole   { top: 58%;   right: -34px; width: 224px; opacity: 0.95; animation-duration: 36s; animation-delay: -4s; }
+.alt-orb-comet  { top: 87%;   right: 18px;  width: 170px; opacity: 0.8;  animation-duration: 33s; animation-delay: -9s; }
+/* --- big, and centred behind a glass section --- */
+.alt-orb-saturn { top: -196px; width: 620px; opacity: 0.92; animation-duration: 42s; animation-delay: -18s; }
+.alt-orb-galaxy { top: -150px; width: 470px; opacity: 0.9;  animation-duration: 48s; animation-delay: -22s; }
 @media (max-width: 1439px) {
   /* gutter 114px */
-  .alt-orb-earth  { left: 8px;    width: 100px; height: 100px; }
-  .alt-orb-mars   { right: 10px;  width: 70px;  height: 70px; }
-  .alt-orb-saturn { left: -140px; }
-  .alt-orb-hole   { right: -80px; }
-  .alt-orb-comet  { right: -16px; width: 120px; height: 45px; }
-  .alt-orb-galaxy { left: 8px;    width: 100px; height: 100px; }
+  .alt-orb-moon   { right: 12px; width: 62px; }
+  .alt-orb-earth  { left: 8px;   width: 100px; }
+  .alt-orb-mars   { right: 10px; width: 92px; }
+  .alt-orb-hole   { right: -82px; width: 190px; }
+  .alt-orb-comet  { right: -14px; width: 124px; }
+  .alt-orb-saturn { top: -166px; width: 520px; }
+  .alt-orb-galaxy { top: -128px; width: 400px; }
 }
 @media (max-width: 1279px) {
-  /* gutter 64px: the comet is all tail and reads as a scratch this small, so it goes */
-  .alt-orb-comet, .alt-orb-moon { display: none; }
-  .alt-orb-earth  { left: -42px;  }
-  .alt-orb-mars   { right: -18px; }
-  .alt-orb-saturn { left: -180px; }
-  .alt-orb-hole   { right: -130px; }
-  .alt-orb-galaxy { left: -40px; width: 100px; height: 100px; }
+  /* gutter 64px */
+  .alt-orb-moon, .alt-orb-comet { display: none; }
+  .alt-orb-earth  { left: -42px;  width: 100px; }
+  .alt-orb-mars   { right: -32px; width: 92px; }
+  .alt-orb-hole   { right: -132px; width: 190px; }
+  .alt-orb-saturn { top: -140px; width: 440px; }
+  .alt-orb-galaxy { top: -108px; width: 340px; }
 }
 @media (max-width: 1099px) {
   /* gutter 46px */
   .alt-orb-earth  { display: none; }
-  .alt-orb-mars   { right: -26px;  width: 62px;  height: 62px; opacity: 0.75; }
-  .alt-orb-saturn { left: -162px;  width: 200px; height: 130px; opacity: 0.72; }
-  .alt-orb-hole   { right: -112px; width: 150px; height: 150px; opacity: 0.75; }
-  .alt-orb-galaxy { left: -56px;   width: 96px;  height: 96px;  opacity: 0.7; }
+  .alt-orb-mars   { right: -48px;  width: 92px;  opacity: 0.8; }
+  .alt-orb-hole   { right: -146px; width: 190px; opacity: 0.85; }
+  .alt-orb-saturn { top: -115px; width: 360px; opacity: 0.8; }
+  .alt-orb-galaxy { top: -90px;  width: 280px; opacity: 0.8; }
 }
 @media (max-width: 767px) {
-  /* gutter 26px: three bodies, each a limb at the edge, as scenery only */
+  /* gutter 26px: only a limb of each body at the edge, and the centred pair come down a lot */
   .alt-orb-mars   { display: none; }
-  .alt-orb-saturn { left: -152px;  width: 170px; height: 110px; opacity: 0.62; }
-  .alt-orb-hole   { right: -106px; width: 124px; height: 124px; opacity: 0.65; }
-  .alt-orb-galaxy { left: -70px;   width: 92px;  height: 92px;  opacity: 0.62; }
+  .alt-orb-hole   { right: -164px; width: 190px; opacity: 0.75; }
+  /* the phone blur is lighter, so the body under it has to be fainter to keep the
+     terracotta body text clear of 4.5:1 with room to spare */
+  .alt-orb-saturn { top: -92px; width: 290px; opacity: 0.7; }
+  .alt-orb-galaxy { top: -70px; width: 220px; opacity: 0.7; }
 }
 @media (prefers-reduced-motion: reduce) {
   .alt-orb { animation: none !important; }
+  .alt-anchor > .alt-orb { transform: translateX(-50%); }
 }
 /* ---- Cockpit: the hero reads as a canopy looking out on the star field ---- */
 .alt-cpit { position: absolute; inset: 14px; z-index: 2; pointer-events: none; }
