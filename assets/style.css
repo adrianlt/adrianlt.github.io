@@ -110,7 +110,7 @@ a:hover { color: #E8A074; }
  On a phone the content is already taller than the screen, so this would do nothing
  but risk a gap. */
   .alt-hero { min-height: 90vh; display: flex; align-items: center; }
-  .alt-hero > div { width: 100%; }
+  .alt-hero > .alt-flow { width: 100%; }
 }
 .alt-h1 { margin: 0 0 32px; font-size: clamp(38px, 5.4vw, 78px); line-height: 1.04; letter-spacing: -0.035em; }
 .alt-h2 { margin: 0 0 48px; font-size: clamp(34px, 3.4vw, 46px); line-height: 1.15; letter-spacing: -0.025em; }
@@ -503,6 +503,104 @@ rgba(222, 234, 255, 0.075) 52%, rgba(255, 243, 230, 0.045) 59%, rgba(255, 250, 2
 @media (max-width: 700px) {
   /* a wide blur is the costly part on a phone, and at this width the layers are mostly off-screen anyway */
   .alt-field > .alt-par { filter: blur(58px) !important; }
+}
+/* The scroll cue hangs on the bottom frame line, so hero content has to clear it.
+   .alt-flow carries its padding inline, which is what this !important is for;
+   it is scoped to the hero so no other section is touched. */
+.alt-hero > .alt-flow { padding-bottom: calc(clamp(48px, 5.5vw, 80px) + 34px) !important; }
+/* ---- Cockpit: the hero reads as a canopy looking out on the star field ---- */
+.alt-cpit { position: absolute; inset: 14px; z-index: 2; pointer-events: none; }
+.alt-cpit-frame { position: absolute; inset: 0; border: 1px solid rgba(251, 250, 248, 0.15); border-radius: 30px; }
+/* a second hairline inside the first: a canopy has a double wall, a screen has one */
+.alt-cpit-frame::after {
+  content: ''; position: absolute; inset: 7px;
+  border: 1px solid rgba(251, 250, 248, 0.055); border-radius: 24px;
+}
+/* a canopy is glass: one soft sheen off the top-left, and a cut edge where it meets the hull */
+.alt-cpit-frame { box-shadow: 0 0 0 1px rgba(8, 7, 6, 0.55); }
+.alt-cpit-frame::before {
+  content: ''; position: absolute; inset: 0; border-radius: 30px;
+  background: linear-gradient(118deg, rgba(251, 250, 248, 0.055) 0%, rgba(251, 250, 248, 0.016) 25%, rgba(251, 250, 248, 0) 45%);
+}
+/* a bolt at each bracket elbow: small, but it is what makes the frame read as hardware */
+.alt-cpit-br::after { content: ''; position: absolute; width: 4px; height: 4px; border-radius: 50%; background: rgba(203, 122, 95, 0.75); }
+.alt-cpit-tl::after { left: 9px; top: 9px; }
+.alt-cpit-tr::after { right: 9px; top: 9px; }
+.alt-cpit-bl::after { left: 9px; bottom: 9px; }
+.alt-cpit-brr::after { right: 9px; bottom: 9px; }
+/* corner brackets, in the site's terracotta so the frame belongs to the brand, not to space */
+.alt-cpit-br { position: absolute; width: 46px; height: 46px; border: 2px solid #cb7a5f; }
+.alt-cpit-tl { left: -1px; top: -1px; border-right: 0; border-bottom: 0; border-radius: 30px 0 0 0; }
+.alt-cpit-tr { right: -1px; top: -1px; border-left: 0; border-bottom: 0; border-radius: 0 30px 0 0; }
+.alt-cpit-bl { left: -1px; bottom: -1px; border-right: 0; border-top: 0; border-radius: 0 0 0 30px; }
+.alt-cpit-brr { right: -1px; bottom: -1px; border-left: 0; border-top: 0; border-radius: 0 0 30px 0; }
+/* tick scales down both edges, the way an altimeter runs beside a canopy */
+.alt-cpit-ticks {
+  position: absolute; top: 78px; bottom: 78px; width: 7px;
+  background-image: repeating-linear-gradient(to bottom, rgba(251, 250, 248, 0.24) 0 1px, transparent 1px 13px);
+}
+.alt-cpit-ticks-l { left: 12px; }
+.alt-cpit-ticks-r { right: 12px; }
+/* readouts sit on the frame line, on a plate dark enough to notch through it */
+.alt-cpit-rail { position: absolute; left: 40px; right: 40px; display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+.alt-cpit-rail-t { top: -8px; }
+.alt-cpit-plate {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 2px 10px; border-radius: 5px; background: #141210;
+  font-family: ui-monospace, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
+  font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: #A79F96;
+}
+.alt-cpit-led { width: 5px; height: 5px; border-radius: 50%; background: #16A37B; box-shadow: 0 0 7px rgba(22, 163, 123, 0.9); }
+/* the scroll cue is the one readout that does a job as well as setting a mood */
+.alt-cpit-cue { position: absolute; left: 50%; bottom: -9px; transform: translateX(-50%); }
+.alt-cpit-chev { display: block; animation: alt-cpit-nudge 2.4s ease-in-out infinite; }
+@keyframes alt-cpit-nudge { 0%, 100% { transform: translateY(-1px); } 50% { transform: translateY(2px); } }
+@keyframes alt-cpit-blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+.alt-cpit-led { animation: alt-cpit-blink 3.4s ease-in-out infinite; }
+/* a sweep crossing the glass, clipped to the canopy so it never runs past the frame */
+.alt-cpit-scan { position: absolute; inset: 0; border-radius: 30px; overflow: hidden; }
+.alt-cpit-scan > span {
+  position: absolute; left: 0; right: 0; top: 0; height: 100%;
+  animation: alt-cpit-sweep 11s linear infinite;
+}
+.alt-cpit-scan > span::before {
+  content: ''; position: absolute; left: 0; right: 0; top: 0; height: 88px;
+  background: linear-gradient(to bottom, rgba(203, 122, 95, 0) 0%, rgba(203, 122, 95, 0.085) 72%, rgba(251, 250, 248, 0.2) 100%);
+}
+/* translateY(100%) of a full-height element carries the line exactly one canopy down */
+@keyframes alt-cpit-sweep {
+  0% { transform: translateY(-100%); opacity: 0; }
+  12% { opacity: 1; }
+  88% { opacity: 1; }
+  100% { transform: translateY(100%); opacity: 0; }
+}
+@media (max-width: 1023px) {
+  /* a tablet canopy is shallower: the frame tucks in and the brackets shrink with it */
+  .alt-cpit { inset: 10px; }
+  .alt-cpit-br { width: 34px; height: 34px; }
+  .alt-cpit-rail { left: 30px; right: 30px; }
+  .alt-cpit-ticks { top: 64px; bottom: 64px; }
+}
+@media (max-width: 767px) {
+  /* on a phone the hero gutter is only 26px, so the tick scales would sit under the text */
+  .alt-cpit { inset: 7px; }
+  .alt-cpit-frame { border-radius: 22px; }
+  .alt-cpit-frame::after { inset: 5px; border-radius: 18px; }
+  .alt-cpit-scan { border-radius: 22px; }
+  .alt-cpit-ticks { display: none; }
+  .alt-cpit-br { width: 26px; height: 26px; }
+  .alt-cpit-tl { border-radius: 22px 0 0 0; }
+  .alt-cpit-tr { border-radius: 0 22px 0 0; }
+  .alt-cpit-bl { border-radius: 0 0 0 22px; }
+  .alt-cpit-brr { border-radius: 0 0 22px 0; }
+  .alt-cpit-rail { left: 20px; right: 20px; }
+  .alt-cpit-plate { font-size: 9px; letter-spacing: 0.11em; padding: 2px 7px; }
+  /* one readout is plenty at this width; the second would wrap into the first */
+  .alt-cpit-rail-t > .alt-cpit-plate:last-child { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .alt-cpit-scan > span, .alt-cpit-chev, .alt-cpit-led { animation: none !important; }
+  .alt-cpit-scan { display: none; }
 }
 /* ---- Idle motion: what keeps moving while the page sits still ---- */
 @keyframes alt-ring-breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.04); } }
