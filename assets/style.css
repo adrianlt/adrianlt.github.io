@@ -312,6 +312,191 @@ a:hover { color: #E8A074; }
   .alt-header.alt-shrunk [data-seg-group] { padding: 2px !important; }
   .alt-header.alt-shrunk .alt-seg { min-height: 28px !important; min-width: 36px !important; }
 }
+/* ---- Deep field: three tiled star layers drifting at different speeds ---- */
+/* fixed, not absolute: the stars stay put while the page scrolls past, the way a window looks out */
+.alt-sky { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.alt-sky-l { position: absolute; left: -12%; right: -12%; top: -12%; bottom: -12%; will-change: transform; }
+.alt-sky-far {
+  background-image:
+radial-gradient(circle 0.88px at 45.5% 11.5%, rgba(255, 251, 245, 0.35) 0, rgba(255, 251, 245, 0.23) 55%, rgba(255, 251, 245, 0) 100%),
+radial-gradient(circle 0.89px at 9.6% 52.2%, rgba(255, 251, 245, 0.37) 0, rgba(255, 251, 245, 0.24) 55%, rgba(255, 251, 245, 0) 100%),
+radial-gradient(circle 1.03px at 62.1% 10.6%, rgba(255, 251, 245, 0.28) 0, rgba(255, 251, 245, 0.18) 55%, rgba(255, 251, 245, 0) 100%),
+radial-gradient(circle 1.09px at 96.7% 63.0%, rgba(255, 251, 245, 0.35) 0, rgba(255, 251, 245, 0.23) 55%, rgba(255, 251, 245, 0) 100%),
+radial-gradient(circle 0.88px at 67.6% 17.5%, rgba(255, 251, 245, 0.48) 0, rgba(255, 251, 245, 0.31) 55%, rgba(255, 251, 245, 0) 100%),
+radial-gradient(circle 0.75px at 16.6% 53.9%, rgba(255, 251, 245, 0.3) 0, rgba(255, 251, 245, 0.2) 55%, rgba(255, 251, 245, 0) 100%),
+radial-gradient(circle 0.85px at 57.2% 74.1%, rgba(240, 206, 178, 0.45) 0, rgba(240, 206, 178, 0.29) 55%, rgba(240, 206, 178, 0) 100%),
+radial-gradient(circle 0.75px at 74.4% 28.2%, rgba(255, 251, 245, 0.47) 0, rgba(255, 251, 245, 0.31) 55%, rgba(255, 251, 245, 0) 100%),
+radial-gradient(circle 0.84px at 16.6% 68.0%, rgba(240, 206, 178, 0.33) 0, rgba(240, 206, 178, 0.21) 55%, rgba(240, 206, 178, 0) 100%),
+radial-gradient(circle 1.06px at 18.9% 95.1%, rgba(255, 251, 245, 0.5) 0, rgba(255, 251, 245, 0.33) 55%, rgba(255, 251, 245, 0) 100%),
+radial-gradient(circle 0.95px at 47.8% 48.2%, rgba(255, 251, 245, 0.4) 0, rgba(255, 251, 245, 0.26) 55%, rgba(255, 251, 245, 0) 100%),
+radial-gradient(circle 1.01px at 54.4% 40.8%, rgba(255, 251, 245, 0.42) 0, rgba(255, 251, 245, 0.27) 55%, rgba(255, 251, 245, 0) 100%),
+radial-gradient(circle 1.17px at 4.2% 55.8%, rgba(255, 251, 245, 0.28) 0, rgba(255, 251, 245, 0.18) 55%, rgba(255, 251, 245, 0) 100%),
+radial-gradient(circle 0.77px at 73.7% 51.6%, rgba(255, 251, 245, 0.29) 0, rgba(255, 251, 245, 0.19) 55%, rgba(255, 251, 245, 0) 100%),
+radial-gradient(circle 1.13px at 83.9% 27.8%, rgba(255, 251, 245, 0.28) 0, rgba(255, 251, 245, 0.18) 55%, rgba(255, 251, 245, 0) 100%),
+radial-gradient(circle 0.97px at 72.5% 28.7%, rgba(255, 251, 245, 0.38) 0, rgba(255, 251, 245, 0.25) 55%, rgba(255, 251, 245, 0) 100%),
+radial-gradient(circle 1.01px at 56.5% 31.0%, rgba(240, 206, 178, 0.4) 0, rgba(240, 206, 178, 0.26) 55%, rgba(240, 206, 178, 0) 100%),
+radial-gradient(circle 1.11px at 87.6% 62.2%, rgba(255, 251, 245, 0.33) 0, rgba(255, 251, 245, 0.21) 55%, rgba(255, 251, 245, 0) 100%),
+radial-gradient(circle 1.02px at 23.1% 23.5%, rgba(255, 251, 245, 0.39) 0, rgba(255, 251, 245, 0.25) 55%, rgba(255, 251, 245, 0) 100%),
+radial-gradient(circle 0.88px at 38.8% 72.1%, rgba(255, 251, 245, 0.46) 0, rgba(255, 251, 245, 0.3) 55%, rgba(255, 251, 245, 0) 100%),
+radial-gradient(circle 1.14px at 69.7% 79.7%, rgba(255, 251, 245, 0.45) 0, rgba(255, 251, 245, 0.29) 55%, rgba(255, 251, 245, 0) 100%),
+radial-gradient(circle 0.95px at 15.1% 66.7%, rgba(255, 251, 245, 0.35) 0, rgba(255, 251, 245, 0.23) 55%, rgba(255, 251, 245, 0) 100%),
+radial-gradient(circle 0.71px at 61.4% 49.8%, rgba(255, 251, 245, 0.42) 0, rgba(255, 251, 245, 0.27) 55%, rgba(255, 251, 245, 0) 100%),
+radial-gradient(circle 0.75px at 98.4% 40.6%, rgba(255, 251, 245, 0.41) 0, rgba(255, 251, 245, 0.27) 55%, rgba(255, 251, 245, 0) 100%),
+radial-gradient(circle 0.75px at 87.3% 27.8%, rgba(255, 251, 245, 0.36) 0, rgba(255, 251, 245, 0.23) 55%, rgba(255, 251, 245, 0) 100%),
+radial-gradient(circle 0.71px at 37.6% 6.6%, rgba(255, 251, 245, 0.47) 0, rgba(255, 251, 245, 0.31) 55%, rgba(255, 251, 245, 0) 100%),
+radial-gradient(circle 1.09px at 91.3% 19.6%, rgba(255, 251, 245, 0.5) 0, rgba(255, 251, 245, 0.33) 55%, rgba(255, 251, 245, 0) 100%),
+radial-gradient(circle 0.77px at 65.0% 70.9%, rgba(255, 251, 245, 0.28) 0, rgba(255, 251, 245, 0.18) 55%, rgba(255, 251, 245, 0) 100%),
+radial-gradient(circle 0.93px at 66.2% 44.0%, rgba(240, 206, 178, 0.35) 0, rgba(240, 206, 178, 0.23) 55%, rgba(240, 206, 178, 0) 100%),
+radial-gradient(circle 0.8px at 85.9% 41.2%, rgba(255, 251, 245, 0.39) 0, rgba(255, 251, 245, 0.25) 55%, rgba(255, 251, 245, 0) 100%),
+radial-gradient(circle 0.88px at 95.1% 38.7%, rgba(255, 251, 245, 0.51) 0, rgba(255, 251, 245, 0.33) 55%, rgba(255, 251, 245, 0) 100%),
+radial-gradient(circle 0.98px at 23.9% 54.1%, rgba(255, 251, 245, 0.31) 0, rgba(255, 251, 245, 0.2) 55%, rgba(255, 251, 245, 0) 100%),
+radial-gradient(circle 0.81px at 99.8% 46.2%, rgba(240, 206, 178, 0.31) 0, rgba(240, 206, 178, 0.2) 55%, rgba(240, 206, 178, 0) 100%),
+radial-gradient(circle 1.15px at 37.9% 18.8%, rgba(200, 232, 214, 0.33) 0, rgba(200, 232, 214, 0.21) 55%, rgba(200, 232, 214, 0) 100%),
+radial-gradient(circle 1.15px at 83.0% 37.9%, rgba(255, 251, 245, 0.46) 0, rgba(255, 251, 245, 0.3) 55%, rgba(255, 251, 245, 0) 100%),
+radial-gradient(circle 0.89px at 10.4% 97.5%, rgba(255, 251, 245, 0.27) 0, rgba(255, 251, 245, 0.18) 55%, rgba(255, 251, 245, 0) 100%),
+radial-gradient(circle 0.83px at 93.2% 21.2%, rgba(255, 251, 245, 0.47) 0, rgba(255, 251, 245, 0.31) 55%, rgba(255, 251, 245, 0) 100%),
+radial-gradient(circle 0.86px at 14.9% 19.2%, rgba(240, 206, 178, 0.36) 0, rgba(240, 206, 178, 0.23) 55%, rgba(240, 206, 178, 0) 100%),
+radial-gradient(circle 0.69px at 31.4% 95.7%, rgba(240, 206, 178, 0.49) 0, rgba(240, 206, 178, 0.32) 55%, rgba(240, 206, 178, 0) 100%),
+radial-gradient(circle 1.06px at 54.2% 76.3%, rgba(255, 251, 245, 0.34) 0, rgba(255, 251, 245, 0.22) 55%, rgba(255, 251, 245, 0) 100%),
+radial-gradient(circle 1.01px at 57.1% 92.3%, rgba(255, 251, 245, 0.33) 0, rgba(255, 251, 245, 0.21) 55%, rgba(255, 251, 245, 0) 100%),
+radial-gradient(circle 0.97px at 93.6% 2.4%, rgba(255, 251, 245, 0.27) 0, rgba(255, 251, 245, 0.18) 55%, rgba(255, 251, 245, 0) 100%),
+radial-gradient(circle 0.98px at 71.3% 5.3%, rgba(200, 232, 214, 0.38) 0, rgba(200, 232, 214, 0.25) 55%, rgba(200, 232, 214, 0) 100%),
+radial-gradient(circle 1.12px at 41.2% 33.2%, rgba(255, 251, 245, 0.32) 0, rgba(255, 251, 245, 0.21) 55%, rgba(255, 251, 245, 0) 100%),
+radial-gradient(circle 0.74px at 86.4% 3.5%, rgba(200, 232, 214, 0.28) 0, rgba(200, 232, 214, 0.18) 55%, rgba(200, 232, 214, 0) 100%),
+radial-gradient(circle 0.72px at 12.9% 0.2%, rgba(255, 251, 245, 0.46) 0, rgba(255, 251, 245, 0.3) 55%, rgba(255, 251, 245, 0) 100%),
+radial-gradient(circle 1.03px at 99.2% 38.5%, rgba(255, 251, 245, 0.3) 0, rgba(255, 251, 245, 0.2) 55%, rgba(255, 251, 245, 0) 100%),
+radial-gradient(circle 0.89px at 97.6% 22.0%, rgba(255, 251, 245, 0.27) 0, rgba(255, 251, 245, 0.18) 55%, rgba(255, 251, 245, 0) 100%),
+radial-gradient(circle 0.77px at 54.2% 13.1%, rgba(240, 206, 178, 0.47) 0, rgba(240, 206, 178, 0.31) 55%, rgba(240, 206, 178, 0) 100%),
+radial-gradient(circle 0.98px at 74.1% 62.9%, rgba(255, 251, 245, 0.47) 0, rgba(255, 251, 245, 0.31) 55%, rgba(255, 251, 245, 0) 100%),
+radial-gradient(circle 0.96px at 15.1% 64.6%, rgba(255, 251, 245, 0.49) 0, rgba(255, 251, 245, 0.32) 55%, rgba(255, 251, 245, 0) 100%),
+radial-gradient(circle 0.78px at 92.9% 83.6%, rgba(200, 232, 214, 0.33) 0, rgba(200, 232, 214, 0.21) 55%, rgba(200, 232, 214, 0) 100%),
+radial-gradient(circle 0.87px at 58.0% 70.8%, rgba(240, 206, 178, 0.36) 0, rgba(240, 206, 178, 0.23) 55%, rgba(240, 206, 178, 0) 100%),
+radial-gradient(circle 0.77px at 71.3% 18.7%, rgba(255, 251, 245, 0.35) 0, rgba(255, 251, 245, 0.23) 55%, rgba(255, 251, 245, 0) 100%),
+radial-gradient(circle 0.77px at 15.8% 26.6%, rgba(255, 251, 245, 0.38) 0, rgba(255, 251, 245, 0.25) 55%, rgba(255, 251, 245, 0) 100%),
+radial-gradient(circle 0.8px at 21.5% 80.0%, rgba(255, 251, 245, 0.37) 0, rgba(255, 251, 245, 0.24) 55%, rgba(255, 251, 245, 0) 100%),
+radial-gradient(circle 0.98px at 61.4% 45.5%, rgba(255, 251, 245, 0.41) 0, rgba(255, 251, 245, 0.27) 55%, rgba(255, 251, 245, 0) 100%),
+radial-gradient(circle 1.11px at 9.3% 75.1%, rgba(255, 251, 245, 0.44) 0, rgba(255, 251, 245, 0.29) 55%, rgba(255, 251, 245, 0) 100%),
+radial-gradient(circle 1.17px at 70.0% 31.8%, rgba(255, 251, 245, 0.51) 0, rgba(255, 251, 245, 0.33) 55%, rgba(255, 251, 245, 0) 100%),
+radial-gradient(circle 0.78px at 83.9% 43.8%, rgba(255, 251, 245, 0.45) 0, rgba(255, 251, 245, 0.29) 55%, rgba(255, 251, 245, 0) 100%),
+radial-gradient(circle 1.12px at 22.6% 88.9%, rgba(255, 251, 245, 0.52) 0, rgba(255, 251, 245, 0.34) 55%, rgba(255, 251, 245, 0) 100%),
+radial-gradient(circle 0.75px at 34.1% 53.6%, rgba(240, 206, 178, 0.29) 0, rgba(240, 206, 178, 0.19) 55%, rgba(240, 206, 178, 0) 100%),
+radial-gradient(circle 0.89px at 81.2% 63.9%, rgba(255, 251, 245, 0.37) 0, rgba(255, 251, 245, 0.24) 55%, rgba(255, 251, 245, 0) 100%),
+radial-gradient(circle 1.02px at 7.2% 90.1%, rgba(255, 251, 245, 0.49) 0, rgba(255, 251, 245, 0.32) 55%, rgba(255, 251, 245, 0) 100%),
+radial-gradient(circle 0.86px at 41.7% 4.7%, rgba(255, 251, 245, 0.35) 0, rgba(255, 251, 245, 0.23) 55%, rgba(255, 251, 245, 0) 100%),
+radial-gradient(circle 1.09px at 97.0% 76.1%, rgba(255, 251, 245, 0.51) 0, rgba(255, 251, 245, 0.33) 55%, rgba(255, 251, 245, 0) 100%),
+radial-gradient(circle 0.89px at 42.3% 41.1%, rgba(240, 206, 178, 0.32) 0, rgba(240, 206, 178, 0.21) 55%, rgba(240, 206, 178, 0) 100%),
+radial-gradient(circle 0.79px at 72.5% 14.0%, rgba(255, 251, 245, 0.3) 0, rgba(255, 251, 245, 0.2) 55%, rgba(255, 251, 245, 0) 100%),
+radial-gradient(circle 1.16px at 74.6% 72.9%, rgba(255, 251, 245, 0.33) 0, rgba(255, 251, 245, 0.21) 55%, rgba(255, 251, 245, 0) 100%),
+radial-gradient(circle 0.7px at 6.7% 30.8%, rgba(255, 251, 245, 0.41) 0, rgba(255, 251, 245, 0.27) 55%, rgba(255, 251, 245, 0) 100%),
+radial-gradient(circle 0.76px at 6.3% 6.0%, rgba(255, 251, 245, 0.51) 0, rgba(255, 251, 245, 0.33) 55%, rgba(255, 251, 245, 0) 100%),
+radial-gradient(circle 0.72px at 0.9% 83.7%, rgba(255, 251, 245, 0.32) 0, rgba(255, 251, 245, 0.21) 55%, rgba(255, 251, 245, 0) 100%),
+radial-gradient(circle 0.98px at 27.8% 98.8%, rgba(255, 251, 245, 0.51) 0, rgba(255, 251, 245, 0.33) 55%, rgba(255, 251, 245, 0) 100%),
+radial-gradient(circle 1.0px at 89.8% 40.2%, rgba(255, 251, 245, 0.51) 0, rgba(255, 251, 245, 0.33) 55%, rgba(255, 251, 245, 0) 100%),
+radial-gradient(circle 1.08px at 87.2% 67.9%, rgba(200, 232, 214, 0.4) 0, rgba(200, 232, 214, 0.26) 55%, rgba(200, 232, 214, 0) 100%),
+radial-gradient(circle 0.94px at 62.6% 89.1%, rgba(240, 206, 178, 0.47) 0, rgba(240, 206, 178, 0.31) 55%, rgba(240, 206, 178, 0) 100%);
+  background-size: 820px 820px;
+  opacity: 0.5;
+}
+@keyframes alt-sky-far-drift { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(0, -820px, 0); } }
+.alt-sky-far { animation: alt-sky-far-drift 220s linear infinite; }
+.alt-sky-mid {
+  background-image:
+radial-gradient(circle 1.62px at 14.7% 74.5%, rgba(255, 251, 245, 0.59) 0, rgba(255, 251, 245, 0.38) 55%, rgba(255, 251, 245, 0) 100%),
+radial-gradient(circle 1.33px at 70.3% 59.5%, rgba(255, 251, 245, 0.65) 0, rgba(255, 251, 245, 0.42) 55%, rgba(255, 251, 245, 0) 100%),
+radial-gradient(circle 1.43px at 43.1% 42.6%, rgba(255, 251, 245, 0.62) 0, rgba(255, 251, 245, 0.4) 55%, rgba(255, 251, 245, 0) 100%),
+radial-gradient(circle 1.65px at 66.8% 52.0%, rgba(255, 251, 245, 0.65) 0, rgba(255, 251, 245, 0.42) 55%, rgba(255, 251, 245, 0) 100%),
+radial-gradient(circle 1.25px at 72.4% 61.5%, rgba(255, 251, 245, 0.61) 0, rgba(255, 251, 245, 0.4) 55%, rgba(255, 251, 245, 0) 100%),
+radial-gradient(circle 1.61px at 36.0% 7.5%, rgba(200, 232, 214, 0.44) 0, rgba(200, 232, 214, 0.29) 55%, rgba(200, 232, 214, 0) 100%),
+radial-gradient(circle 1.52px at 42.7% 44.5%, rgba(240, 206, 178, 0.49) 0, rgba(240, 206, 178, 0.32) 55%, rgba(240, 206, 178, 0) 100%),
+radial-gradient(circle 1.05px at 64.0% 73.0%, rgba(255, 251, 245, 0.69) 0, rgba(255, 251, 245, 0.45) 55%, rgba(255, 251, 245, 0) 100%),
+radial-gradient(circle 1.46px at 63.1% 89.0%, rgba(255, 251, 245, 0.59) 0, rgba(255, 251, 245, 0.38) 55%, rgba(255, 251, 245, 0) 100%),
+radial-gradient(circle 1.46px at 71.1% 64.5%, rgba(255, 251, 245, 0.63) 0, rgba(255, 251, 245, 0.41) 55%, rgba(255, 251, 245, 0) 100%),
+radial-gradient(circle 1.27px at 69.0% 55.9%, rgba(255, 251, 245, 0.65) 0, rgba(255, 251, 245, 0.42) 55%, rgba(255, 251, 245, 0) 100%),
+radial-gradient(circle 1.41px at 40.5% 61.2%, rgba(255, 251, 245, 0.45) 0, rgba(255, 251, 245, 0.29) 55%, rgba(255, 251, 245, 0) 100%),
+radial-gradient(circle 1.05px at 28.7% 66.6%, rgba(255, 251, 245, 0.7) 0, rgba(255, 251, 245, 0.45) 55%, rgba(255, 251, 245, 0) 100%),
+radial-gradient(circle 1.35px at 88.1% 81.3%, rgba(240, 206, 178, 0.69) 0, rgba(240, 206, 178, 0.45) 55%, rgba(240, 206, 178, 0) 100%),
+radial-gradient(circle 1.31px at 76.9% 15.1%, rgba(255, 251, 245, 0.46) 0, rgba(255, 251, 245, 0.3) 55%, rgba(255, 251, 245, 0) 100%),
+radial-gradient(circle 1.21px at 95.9% 80.0%, rgba(255, 251, 245, 0.44) 0, rgba(255, 251, 245, 0.29) 55%, rgba(255, 251, 245, 0) 100%),
+radial-gradient(circle 1.42px at 62.9% 29.8%, rgba(240, 206, 178, 0.59) 0, rgba(240, 206, 178, 0.38) 55%, rgba(240, 206, 178, 0) 100%),
+radial-gradient(circle 1.57px at 14.6% 65.2%, rgba(255, 251, 245, 0.46) 0, rgba(255, 251, 245, 0.3) 55%, rgba(255, 251, 245, 0) 100%),
+radial-gradient(circle 1.36px at 42.0% 96.3%, rgba(255, 251, 245, 0.54) 0, rgba(255, 251, 245, 0.35) 55%, rgba(255, 251, 245, 0) 100%),
+radial-gradient(circle 1.02px at 99.6% 50.7%, rgba(255, 251, 245, 0.47) 0, rgba(255, 251, 245, 0.31) 55%, rgba(255, 251, 245, 0) 100%),
+radial-gradient(circle 1.21px at 94.6% 70.5%, rgba(255, 251, 245, 0.61) 0, rgba(255, 251, 245, 0.4) 55%, rgba(255, 251, 245, 0) 100%),
+radial-gradient(circle 1.64px at 57.1% 37.1%, rgba(200, 232, 214, 0.48) 0, rgba(200, 232, 214, 0.31) 55%, rgba(200, 232, 214, 0) 100%),
+radial-gradient(circle 1.2px at 99.2% 83.1%, rgba(255, 251, 245, 0.65) 0, rgba(255, 251, 245, 0.42) 55%, rgba(255, 251, 245, 0) 100%),
+radial-gradient(circle 1.19px at 84.2% 2.2%, rgba(200, 232, 214, 0.49) 0, rgba(200, 232, 214, 0.32) 55%, rgba(200, 232, 214, 0) 100%),
+radial-gradient(circle 1.36px at 91.5% 14.5%, rgba(240, 206, 178, 0.51) 0, rgba(240, 206, 178, 0.33) 55%, rgba(240, 206, 178, 0) 100%),
+radial-gradient(circle 1.34px at 46.8% 13.0%, rgba(255, 251, 245, 0.65) 0, rgba(255, 251, 245, 0.42) 55%, rgba(255, 251, 245, 0) 100%),
+radial-gradient(circle 1.4px at 89.7% 85.8%, rgba(255, 251, 245, 0.54) 0, rgba(255, 251, 245, 0.35) 55%, rgba(255, 251, 245, 0) 100%),
+radial-gradient(circle 1.5px at 93.5% 21.6%, rgba(200, 232, 214, 0.64) 0, rgba(200, 232, 214, 0.42) 55%, rgba(200, 232, 214, 0) 100%),
+radial-gradient(circle 1.31px at 79.3% 64.6%, rgba(255, 251, 245, 0.46) 0, rgba(255, 251, 245, 0.3) 55%, rgba(255, 251, 245, 0) 100%),
+radial-gradient(circle 1.44px at 2.7% 7.9%, rgba(255, 251, 245, 0.6) 0, rgba(255, 251, 245, 0.39) 55%, rgba(255, 251, 245, 0) 100%),
+radial-gradient(circle 1.04px at 62.4% 65.8%, rgba(255, 251, 245, 0.48) 0, rgba(255, 251, 245, 0.31) 55%, rgba(255, 251, 245, 0) 100%),
+radial-gradient(circle 1.21px at 22.5% 1.6%, rgba(200, 232, 214, 0.63) 0, rgba(200, 232, 214, 0.41) 55%, rgba(200, 232, 214, 0) 100%),
+radial-gradient(circle 1.65px at 98.7% 26.5%, rgba(255, 251, 245, 0.74) 0, rgba(255, 251, 245, 0.48) 55%, rgba(255, 251, 245, 0) 100%),
+radial-gradient(circle 1.39px at 31.9% 14.9%, rgba(255, 251, 245, 0.48) 0, rgba(255, 251, 245, 0.31) 55%, rgba(255, 251, 245, 0) 100%),
+radial-gradient(circle 1.66px at 54.6% 78.8%, rgba(255, 251, 245, 0.46) 0, rgba(255, 251, 245, 0.3) 55%, rgba(255, 251, 245, 0) 100%),
+radial-gradient(circle 1.22px at 65.8% 49.1%, rgba(255, 251, 245, 0.52) 0, rgba(255, 251, 245, 0.34) 55%, rgba(255, 251, 245, 0) 100%),
+radial-gradient(circle 1.2px at 44.9% 44.7%, rgba(255, 251, 245, 0.74) 0, rgba(255, 251, 245, 0.48) 55%, rgba(255, 251, 245, 0) 100%),
+radial-gradient(circle 0.98px at 48.3% 83.3%, rgba(240, 206, 178, 0.56) 0, rgba(240, 206, 178, 0.36) 55%, rgba(240, 206, 178, 0) 100%),
+radial-gradient(circle 1.57px at 19.2% 68.4%, rgba(255, 251, 245, 0.63) 0, rgba(255, 251, 245, 0.41) 55%, rgba(255, 251, 245, 0) 100%),
+radial-gradient(circle 1.65px at 42.4% 87.9%, rgba(200, 232, 214, 0.66) 0, rgba(200, 232, 214, 0.43) 55%, rgba(200, 232, 214, 0) 100%),
+radial-gradient(circle 1.41px at 48.0% 40.7%, rgba(240, 206, 178, 0.49) 0, rgba(240, 206, 178, 0.32) 55%, rgba(240, 206, 178, 0) 100%),
+radial-gradient(circle 1.51px at 51.3% 61.8%, rgba(240, 206, 178, 0.43) 0, rgba(240, 206, 178, 0.28) 55%, rgba(240, 206, 178, 0) 100%),
+radial-gradient(circle 1.36px at 54.2% 52.6%, rgba(255, 251, 245, 0.64) 0, rgba(255, 251, 245, 0.42) 55%, rgba(255, 251, 245, 0) 100%),
+radial-gradient(circle 1.23px at 32.4% 87.7%, rgba(240, 206, 178, 0.54) 0, rgba(240, 206, 178, 0.35) 55%, rgba(240, 206, 178, 0) 100%),
+radial-gradient(circle 1.19px at 11.1% 43.2%, rgba(255, 251, 245, 0.71) 0, rgba(255, 251, 245, 0.46) 55%, rgba(255, 251, 245, 0) 100%),
+radial-gradient(circle 1.25px at 66.0% 58.4%, rgba(240, 206, 178, 0.67) 0, rgba(240, 206, 178, 0.44) 55%, rgba(240, 206, 178, 0) 100%);
+  background-size: 640px 640px;
+  opacity: 0.72;
+}
+@keyframes alt-sky-mid-drift { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(0, -640px, 0); } }
+.alt-sky-mid { animation: alt-sky-mid-drift 150s linear infinite; }
+.alt-sky-near {
+  background-image:
+radial-gradient(circle 2.25px at 18.1% 81.5%, rgba(255, 251, 245, 0.77) 0, rgba(255, 251, 245, 0.5) 55%, rgba(255, 251, 245, 0) 100%),
+radial-gradient(circle 1.44px at 6.1% 58.5%, rgba(255, 251, 245, 0.66) 0, rgba(255, 251, 245, 0.43) 55%, rgba(255, 251, 245, 0) 100%),
+radial-gradient(circle 2.07px at 18.4% 94.3%, rgba(255, 251, 245, 0.95) 0, rgba(255, 251, 245, 0.62) 55%, rgba(255, 251, 245, 0) 100%),
+radial-gradient(circle 1.92px at 21.9% 6.8%, rgba(255, 251, 245, 0.68) 0, rgba(255, 251, 245, 0.44) 55%, rgba(255, 251, 245, 0) 100%),
+radial-gradient(circle 2.26px at 28.6% 37.8%, rgba(255, 251, 245, 0.79) 0, rgba(255, 251, 245, 0.51) 55%, rgba(255, 251, 245, 0) 100%),
+radial-gradient(circle 1.66px at 45.8% 10.2%, rgba(255, 251, 245, 0.92) 0, rgba(255, 251, 245, 0.6) 55%, rgba(255, 251, 245, 0) 100%),
+radial-gradient(circle 2.03px at 61.0% 51.8%, rgba(255, 251, 245, 0.84) 0, rgba(255, 251, 245, 0.55) 55%, rgba(255, 251, 245, 0) 100%),
+radial-gradient(circle 2.35px at 93.1% 90.6%, rgba(240, 206, 178, 0.62) 0, rgba(240, 206, 178, 0.4) 55%, rgba(240, 206, 178, 0) 100%),
+radial-gradient(circle 2.17px at 75.3% 27.8%, rgba(255, 251, 245, 0.73) 0, rgba(255, 251, 245, 0.47) 55%, rgba(255, 251, 245, 0) 100%),
+radial-gradient(circle 2.02px at 11.3% 81.1%, rgba(255, 251, 245, 0.86) 0, rgba(255, 251, 245, 0.56) 55%, rgba(255, 251, 245, 0) 100%),
+radial-gradient(circle 1.76px at 91.5% 74.6%, rgba(255, 251, 245, 0.91) 0, rgba(255, 251, 245, 0.59) 55%, rgba(255, 251, 245, 0) 100%),
+radial-gradient(circle 2.37px at 33.4% 75.1%, rgba(255, 251, 245, 0.84) 0, rgba(255, 251, 245, 0.55) 55%, rgba(255, 251, 245, 0) 100%),
+radial-gradient(circle 2.24px at 45.4% 1.0%, rgba(240, 206, 178, 0.67) 0, rgba(240, 206, 178, 0.44) 55%, rgba(240, 206, 178, 0) 100%),
+radial-gradient(circle 1.75px at 43.6% 60.8%, rgba(240, 206, 178, 0.78) 0, rgba(240, 206, 178, 0.51) 55%, rgba(240, 206, 178, 0) 100%),
+radial-gradient(circle 1.5px at 62.6% 74.9%, rgba(255, 251, 245, 0.87) 0, rgba(255, 251, 245, 0.57) 55%, rgba(255, 251, 245, 0) 100%),
+radial-gradient(circle 2.09px at 99.8% 82.2%, rgba(255, 251, 245, 0.93) 0, rgba(255, 251, 245, 0.6) 55%, rgba(255, 251, 245, 0) 100%),
+radial-gradient(circle 1.81px at 26.4% 96.0%, rgba(255, 251, 245, 0.72) 0, rgba(255, 251, 245, 0.47) 55%, rgba(255, 251, 245, 0) 100%),
+radial-gradient(circle 2.47px at 31.8% 84.7%, rgba(255, 251, 245, 0.62) 0, rgba(255, 251, 245, 0.4) 55%, rgba(255, 251, 245, 0) 100%),
+radial-gradient(circle 1.9px at 66.5% 75.1%, rgba(255, 251, 245, 0.89) 0, rgba(255, 251, 245, 0.58) 55%, rgba(255, 251, 245, 0) 100%),
+radial-gradient(circle 2.36px at 53.7% 90.1%, rgba(255, 251, 245, 0.63) 0, rgba(255, 251, 245, 0.41) 55%, rgba(255, 251, 245, 0) 100%),
+radial-gradient(circle 2.14px at 18.5% 67.2%, rgba(240, 206, 178, 0.76) 0, rgba(240, 206, 178, 0.49) 55%, rgba(240, 206, 178, 0) 100%),
+radial-gradient(circle 1.83px at 58.3% 9.0%, rgba(255, 251, 245, 0.65) 0, rgba(255, 251, 245, 0.42) 55%, rgba(255, 251, 245, 0) 100%);
+  background-size: 520px 520px;
+  opacity: 0.9;
+}
+@keyframes alt-sky-near-drift { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(0, -520px, 0); } }
+/* the nearest stars breathe, which is what makes the field read as alive rather than printed */
+@keyframes alt-sky-twinkle { 0%, 100% { opacity: 0.9; } 50% { opacity: 0.56; } }
+.alt-sky-near { animation: alt-sky-near-drift 104s linear infinite, alt-sky-twinkle 7.5s ease-in-out infinite; }
+/* a faint band of distant, unresolved stars laid across the page, like a galactic plane */
+.alt-sky-band {
+  position: absolute; left: -30%; right: -30%; top: -20%; bottom: -20%;
+  background: linear-gradient(107deg, rgba(255, 250, 244, 0) 34%, rgba(255, 243, 230, 0.05) 45%,
+rgba(222, 234, 255, 0.075) 52%, rgba(255, 243, 230, 0.045) 59%, rgba(255, 250, 244, 0) 70%);
+  filter: blur(30px);
+}
+@media (max-width: 700px) {
+  /* one fewer moving layer on a phone; the far field is the one you notice least */
+  .alt-sky-far { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .alt-sky-far, .alt-sky-mid, .alt-sky-near { animation: none !important; }
+}
 /* The light field spans the document, so each glow drifts past a section border instead of stopping at it. */
 .alt-field { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
 .alt-field > .alt-par { position: absolute; pointer-events: none; }
