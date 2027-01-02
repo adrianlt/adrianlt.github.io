@@ -569,7 +569,7 @@ rgba(222, 234, 255, 0.075) 52%, rgba(255, 243, 230, 0.045) 59%, rgba(255, 250, 2
 .alt-orb-comet  { top: 87%;   right: -152px; width: 340px; opacity: 0.8;  animation-duration: 33s; animation-delay: -9s; }
 /* --- big, straddling the top edge of a glass section: sharp above it, blurred below --- */
 .alt-orb-saturn { top: -392px; width: 1240px; opacity: 0.92; animation-duration: 42s; animation-delay: -18s; }
-.alt-orb-galaxy { top: -300px; width: 940px;  opacity: 0.9;  animation-duration: 48s; animation-delay: -22s; }
+.alt-orb-moon   { top: -300px; width: 940px;  opacity: 0.85; animation-duration: 48s; animation-delay: -22s; }
 @media (max-width: 1439px) {
   /* gutter 114px */
   .alt-orb-earth  { left: -92px;   width: 200px; }
@@ -577,7 +577,7 @@ rgba(222, 234, 255, 0.075) 52%, rgba(255, 243, 230, 0.045) 59%, rgba(255, 250, 2
   .alt-orb-hole   { right: -272px; width: 380px; }
   .alt-orb-comet  { right: -140px; width: 248px; }
   .alt-orb-saturn { top: -332px; width: 1040px; }
-  .alt-orb-galaxy { top: -256px; width: 800px; }
+  .alt-orb-moon   { top: -256px; width: 800px; }
 }
 @media (max-width: 1279px) {
   /* gutter 64px */
@@ -586,7 +586,7 @@ rgba(222, 234, 255, 0.075) 52%, rgba(255, 243, 230, 0.045) 59%, rgba(255, 250, 2
   .alt-orb-mars   { right: -126px; width: 184px; }
   .alt-orb-hole   { right: -322px; width: 380px; }
   .alt-orb-saturn { top: -280px; width: 880px; }
-  .alt-orb-galaxy { top: -216px; width: 680px; }
+  .alt-orb-moon   { top: -216px; width: 680px; }
 }
 @media (max-width: 1099px) {
   /* gutter 46px */
@@ -594,7 +594,7 @@ rgba(222, 234, 255, 0.075) 52%, rgba(255, 243, 230, 0.045) 59%, rgba(255, 250, 2
   .alt-orb-mars   { right: -144px; width: 184px; opacity: 0.8; }
   .alt-orb-hole   { right: -340px; width: 380px; opacity: 0.85; }
   .alt-orb-saturn { top: -230px; width: 720px; opacity: 0.8; }
-  .alt-orb-galaxy { top: -180px; width: 560px; opacity: 0.8; }
+  .alt-orb-moon   { top: -180px; width: 560px; opacity: 0.78; }
 }
 @media (max-width: 767px) {
   /* gutter 26px: only a limb of each body at the edge, and the centred pair, wider than the
@@ -602,29 +602,29 @@ rgba(222, 234, 255, 0.075) 52%, rgba(255, 243, 230, 0.045) 59%, rgba(255, 250, 2
   .alt-orb-mars   { display: none; }
   .alt-orb-hole   { right: -360px; width: 380px; opacity: 0.75; }
   .alt-orb-saturn { top: -184px; width: 580px; opacity: 0.7; }
-  .alt-orb-galaxy { top: -140px; width: 440px; opacity: 0.7; }
+  .alt-orb-moon   { top: -140px; width: 440px; opacity: 0.7; }
 }
-/* The moon sits in the middle of the hero, behind the headline. It is a child of the hero
-   section rather than of the page-wide field, so it centres on the hero itself whatever
-   height that works out to, and it comes before the content in the DOM so the content
-   paints over it. The canopy is z-index 2 and still sits on top of both. */
-.alt-hero > .alt-orb-moon {
+/* The galaxy sits in the middle of the hero, behind the headline. It is a child of the
+   hero section rather than of the page-wide field, so it centres on the hero itself
+   whatever height that works out to, and it comes before the content in the DOM so the
+   content paints over it. The canopy is z-index 2 and still sits on top of both. */
+.alt-orb-hgal {
   top: 50%; left: 50%; right: auto;
   transform: translate(-50%, -50%);
-  width: 330px; opacity: 0.8;
+  width: 520px; opacity: 0.78;
   animation-name: alt-orb-bob-hero;
 }
 @keyframes alt-orb-bob-hero {
   0%, 100% { transform: translate(-50%, calc(-50% - 7px)); }
   50%      { transform: translate(-50%, calc(-50% + 7px)); }
 }
-@media (max-width: 1279px) { .alt-hero > .alt-orb-moon { width: 260px; } }
-@media (max-width: 1099px) { .alt-hero > .alt-orb-moon { width: 230px; opacity: 0.72; } }
-@media (max-width: 767px)  { .alt-hero > .alt-orb-moon { width: 180px; opacity: 0.62; } }
+@media (max-width: 1279px) { .alt-orb-hgal { width: 430px; } }
+@media (max-width: 1099px) { .alt-orb-hgal { width: 380px; opacity: 0.7; } }
+@media (max-width: 767px)  { .alt-orb-hgal { width: 290px; opacity: 0.6; } }
 @media (prefers-reduced-motion: reduce) {
   .alt-orb { animation: none !important; }
   .alt-anchor > .alt-orb { transform: translateX(-50%); }
-  .alt-hero > .alt-orb-moon { transform: translate(-50%, -50%); }
+  .alt-orb-hgal { transform: translate(-50%, -50%); }
 }
 /* ---- Cockpit: the hero reads as a canopy looking out on the star field ---- */
 .alt-cpit { position: absolute; inset: 14px; z-index: 2; pointer-events: none; }
