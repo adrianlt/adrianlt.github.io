@@ -66,7 +66,7 @@ a:hover { color: #E8A074; }
 .alt-glass:hover { background: rgba(255, 255, 255, 0.09); border-color: rgba(255, 255, 255, 0.19); }
 .alt-pill {
   display: inline-flex; align-items: center; gap: 8px; border-radius: 999px;
-  background: rgba(255, 255, 255, 0.06);
+  background: linear-gradient(rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.06)), rgba(16, 14, 12, 0.8);
   -webkit-backdrop-filter: blur(12px) saturate(140%);
   backdrop-filter: blur(12px) saturate(140%);
   border: 1px solid rgba(255, 255, 255, 0.12);
@@ -81,7 +81,7 @@ a:hover { color: #E8A074; }
 .alt-glass-dark:hover { background: rgba(255, 255, 255, 0.09); }
 .alt-pill-dark {
   display: inline-flex; align-items: center; gap: 8px; border-radius: 999px;
-  background: rgba(255, 255, 255, 0.06);
+  background: linear-gradient(rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.06)), rgba(16, 14, 12, 0.8);
   -webkit-backdrop-filter: blur(12px) saturate(140%);
   backdrop-filter: blur(12px) saturate(140%);
   border: 1px solid rgba(255, 255, 255, 0.12);
@@ -537,7 +537,10 @@ rgba(222, 234, 255, 0.075) 52%, rgba(255, 243, 230, 0.045) 59%, rgba(255, 250, 2
 .alt-hero > .alt-flow { padding-bottom: calc(clamp(48px, 5.5vw, 80px) + 34px) !important; }
 /* ---- Celestial bodies ----
    Photographic assets, lazy-loaded: every one of them sits below the fold, so none of them
-   is allowed to hold up the first paint. */
+   is allowed to hold up the first paint.
+   Every body here is twice the size it was. For the ones beside the content column that
+   does not mean twice as much of them on screen - the gutter has not grown - but a wider
+   arc of a nearer, larger body, so each hangs further past the edge than before. */
 .alt-orbs { position: absolute; inset: 0; pointer-events: none; }
 .alt-orb { position: absolute; pointer-events: none; }
 .alt-orb img { display: block; width: 100%; height: auto; }
@@ -546,55 +549,62 @@ rgba(222, 234, 255, 0.075) 52%, rgba(255, 243, 230, 0.045) 59%, rgba(255, 250, 2
    under the section, which is glass, so the body shows through blurred. */
 .alt-anchor { position: relative; z-index: 0; height: 0; }
 .alt-anchor > .alt-orb { left: 50%; transform: translateX(-50%); }
+/* At twice the size these two reach well above the glass edge, into text that has no pane
+   in front of it. The mask fades their top away so the body appears to rise out of the
+   pane: below the edge it is full strength and blurred, above it thins out before it can
+   touch a heading. The stops were set by measuring contrast, not by eye. */
+.alt-anchor > .alt-orb {
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,0.05) 24%, rgba(0,0,0,0.3) 38%, rgba(0,0,0,0.78) 50%, #000 60%);
+  mask-image: linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,0.05) 24%, rgba(0,0,0,0.3) 38%, rgba(0,0,0,0.78) 50%, #000 60%);
+}
 @keyframes alt-orb-bob { 0%, 100% { transform: translateY(-7px); } 50% { transform: translateY(7px); } }
 @keyframes alt-orb-bob-mid { 0%, 100% { transform: translate(-50%, -8px); } 50% { transform: translate(-50%, 8px); } }
 .alt-orb { animation: alt-orb-bob 26s ease-in-out infinite; }
 .alt-anchor > .alt-orb { animation-name: alt-orb-bob-mid; }
 
-/* --- in the gutter beside the content column --- */
-.alt-orb-moon   { top: 6.5%;  right: 14px;  width: 74px;  opacity: 0.85; animation-duration: 31s; }
-.alt-orb-earth  { top: 19%;   left: 10px;   width: 178px; opacity: 0.95; animation-duration: 38s; animation-delay: -6s; }
-.alt-orb-mars   { top: 31.5%; right: 16px;  width: 118px; opacity: 0.92; animation-duration: 29s; animation-delay: -12s; }
-.alt-orb-hole   { top: 58%;   right: -34px; width: 224px; opacity: 0.95; animation-duration: 36s; animation-delay: -4s; }
-.alt-orb-comet  { top: 87%;   right: 18px;  width: 170px; opacity: 0.8;  animation-duration: 33s; animation-delay: -9s; }
-/* --- big, and centred behind a glass section --- */
-.alt-orb-saturn { top: -196px; width: 620px; opacity: 0.92; animation-duration: 42s; animation-delay: -18s; }
-.alt-orb-galaxy { top: -150px; width: 470px; opacity: 0.9;  animation-duration: 48s; animation-delay: -22s; }
+/* --- in the gutter beside the content column: gutter is 194px here --- */
+.alt-orb-moon   { top: 6.5%;  right: 14px;   width: 148px; opacity: 0.85; animation-duration: 31s; }
+.alt-orb-earth  { top: 19%;   left: -168px;  width: 356px; opacity: 0.95; animation-duration: 38s; animation-delay: -6s; }
+.alt-orb-mars   { top: 31.5%; right: -48px;  width: 236px; opacity: 0.92; animation-duration: 29s; animation-delay: -12s; }
+.alt-orb-hole   { top: 58%;   right: -260px; width: 448px; opacity: 0.95; animation-duration: 36s; animation-delay: -4s; }
+.alt-orb-comet  { top: 87%;   right: -152px; width: 340px; opacity: 0.8;  animation-duration: 33s; animation-delay: -9s; }
+/* --- big, straddling the top edge of a glass section: sharp above it, blurred below --- */
+.alt-orb-saturn { top: -392px; width: 1240px; opacity: 0.92; animation-duration: 42s; animation-delay: -18s; }
+.alt-orb-galaxy { top: -300px; width: 940px;  opacity: 0.9;  animation-duration: 48s; animation-delay: -22s; }
 @media (max-width: 1439px) {
   /* gutter 114px */
-  .alt-orb-moon   { right: 12px; width: 62px; }
-  .alt-orb-earth  { left: 8px;   width: 100px; }
-  .alt-orb-mars   { right: 10px; width: 92px; }
-  .alt-orb-hole   { right: -82px; width: 190px; }
-  .alt-orb-comet  { right: -14px; width: 124px; }
-  .alt-orb-saturn { top: -166px; width: 520px; }
-  .alt-orb-galaxy { top: -128px; width: 400px; }
+  .alt-orb-moon   { right: -16px;  width: 124px; }
+  .alt-orb-earth  { left: -92px;   width: 200px; }
+  .alt-orb-mars   { right: -76px;  width: 184px; }
+  .alt-orb-hole   { right: -272px; width: 380px; }
+  .alt-orb-comet  { right: -140px; width: 248px; }
+  .alt-orb-saturn { top: -332px; width: 1040px; }
+  .alt-orb-galaxy { top: -256px; width: 800px; }
 }
 @media (max-width: 1279px) {
   /* gutter 64px */
   .alt-orb-moon, .alt-orb-comet { display: none; }
-  .alt-orb-earth  { left: -42px;  width: 100px; }
-  .alt-orb-mars   { right: -32px; width: 92px; }
-  .alt-orb-hole   { right: -132px; width: 190px; }
-  .alt-orb-saturn { top: -140px; width: 440px; }
-  .alt-orb-galaxy { top: -108px; width: 340px; }
+  .alt-orb-earth  { left: -142px;  width: 200px; }
+  .alt-orb-mars   { right: -126px; width: 184px; }
+  .alt-orb-hole   { right: -322px; width: 380px; }
+  .alt-orb-saturn { top: -280px; width: 880px; }
+  .alt-orb-galaxy { top: -216px; width: 680px; }
 }
 @media (max-width: 1099px) {
   /* gutter 46px */
   .alt-orb-earth  { display: none; }
-  .alt-orb-mars   { right: -48px;  width: 92px;  opacity: 0.8; }
-  .alt-orb-hole   { right: -146px; width: 190px; opacity: 0.85; }
-  .alt-orb-saturn { top: -115px; width: 360px; opacity: 0.8; }
-  .alt-orb-galaxy { top: -90px;  width: 280px; opacity: 0.8; }
+  .alt-orb-mars   { right: -144px; width: 184px; opacity: 0.8; }
+  .alt-orb-hole   { right: -340px; width: 380px; opacity: 0.85; }
+  .alt-orb-saturn { top: -230px; width: 720px; opacity: 0.8; }
+  .alt-orb-galaxy { top: -180px; width: 560px; opacity: 0.8; }
 }
 @media (max-width: 767px) {
-  /* gutter 26px: only a limb of each body at the edge, and the centred pair come down a lot */
+  /* gutter 26px: only a limb of each body at the edge, and the centred pair, wider than the
+     screen now, are clipped by the page's own overflow rather than scrolling it sideways */
   .alt-orb-mars   { display: none; }
-  .alt-orb-hole   { right: -164px; width: 190px; opacity: 0.75; }
-  /* the phone blur is lighter, so the body under it has to be fainter to keep the
-     terracotta body text clear of 4.5:1 with room to spare */
-  .alt-orb-saturn { top: -92px; width: 290px; opacity: 0.7; }
-  .alt-orb-galaxy { top: -70px; width: 220px; opacity: 0.7; }
+  .alt-orb-hole   { right: -360px; width: 380px; opacity: 0.75; }
+  .alt-orb-saturn { top: -184px; width: 580px; opacity: 0.7; }
+  .alt-orb-galaxy { top: -140px; width: 440px; opacity: 0.7; }
 }
 @media (prefers-reduced-motion: reduce) {
   .alt-orb { animation: none !important; }
@@ -650,22 +660,9 @@ rgba(222, 234, 255, 0.075) 52%, rgba(255, 243, 230, 0.045) 59%, rgba(255, 250, 2
 @keyframes alt-cpit-blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
 .alt-cpit-led { animation: alt-cpit-blink 3.4s ease-in-out infinite; }
 /* a sweep crossing the glass, clipped to the canopy so it never runs past the frame */
-.alt-cpit-scan { position: absolute; inset: 0; border-radius: 30px; overflow: hidden; }
-.alt-cpit-scan > span {
-  position: absolute; left: 0; right: 0; top: 0; height: 100%;
-  animation: alt-cpit-sweep 11s linear infinite;
-}
-.alt-cpit-scan > span::before {
-  content: ''; position: absolute; left: 0; right: 0; top: 0; height: 88px;
-  background: linear-gradient(to bottom, rgba(203, 122, 95, 0) 0%, rgba(203, 122, 95, 0.085) 72%, rgba(251, 250, 248, 0.2) 100%);
-}
+
 /* translateY(100%) of a full-height element carries the line exactly one canopy down */
-@keyframes alt-cpit-sweep {
-  0% { transform: translateY(-100%); opacity: 0; }
-  12% { opacity: 1; }
-  88% { opacity: 1; }
-  100% { transform: translateY(100%); opacity: 0; }
-}
+
 @media (max-width: 1023px) {
   /* a tablet canopy is shallower: the frame tucks in and the brackets shrink with it */
   .alt-cpit { inset: 10px; }
@@ -678,7 +675,7 @@ rgba(222, 234, 255, 0.075) 52%, rgba(255, 243, 230, 0.045) 59%, rgba(255, 250, 2
   .alt-cpit { inset: 7px; }
   .alt-cpit-frame { border-radius: 22px; }
   .alt-cpit-frame::after { inset: 5px; border-radius: 18px; }
-  .alt-cpit-scan { border-radius: 22px; }
+
   .alt-cpit-ticks { display: none; }
   .alt-cpit-br { width: 26px; height: 26px; }
   .alt-cpit-tl { border-radius: 22px 0 0 0; }
@@ -690,10 +687,7 @@ rgba(222, 234, 255, 0.075) 52%, rgba(255, 243, 230, 0.045) 59%, rgba(255, 250, 2
   /* one readout is plenty at this width; the second would wrap into the first */
   .alt-cpit-rail-t > .alt-cpit-plate:last-child { display: none; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .alt-cpit-scan > span, .alt-cpit-chev, .alt-cpit-led { animation: none !important; }
-  .alt-cpit-scan { display: none; }
-}
+
 /* ---- Idle motion: what keeps moving while the page sits still ---- */
 @keyframes alt-ring-breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.04); } }
 .alt-upring {
