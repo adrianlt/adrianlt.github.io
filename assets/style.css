@@ -563,7 +563,6 @@ rgba(222, 234, 255, 0.075) 52%, rgba(255, 243, 230, 0.045) 59%, rgba(255, 250, 2
 .alt-anchor > .alt-orb { animation-name: alt-orb-bob-mid; }
 
 /* --- in the gutter beside the content column: gutter is 194px here --- */
-.alt-orb-moon   { top: 6.5%;  right: 14px;   width: 148px; opacity: 0.85; animation-duration: 31s; }
 .alt-orb-earth  { top: 19%;   left: -168px;  width: 356px; opacity: 0.95; animation-duration: 38s; animation-delay: -6s; }
 .alt-orb-mars   { top: 31.5%; right: -48px;  width: 236px; opacity: 0.92; animation-duration: 29s; animation-delay: -12s; }
 .alt-orb-hole   { top: 58%;   right: -260px; width: 448px; opacity: 0.95; animation-duration: 36s; animation-delay: -4s; }
@@ -573,7 +572,6 @@ rgba(222, 234, 255, 0.075) 52%, rgba(255, 243, 230, 0.045) 59%, rgba(255, 250, 2
 .alt-orb-galaxy { top: -300px; width: 940px;  opacity: 0.9;  animation-duration: 48s; animation-delay: -22s; }
 @media (max-width: 1439px) {
   /* gutter 114px */
-  .alt-orb-moon   { right: -16px;  width: 124px; }
   .alt-orb-earth  { left: -92px;   width: 200px; }
   .alt-orb-mars   { right: -76px;  width: 184px; }
   .alt-orb-hole   { right: -272px; width: 380px; }
@@ -583,7 +581,7 @@ rgba(222, 234, 255, 0.075) 52%, rgba(255, 243, 230, 0.045) 59%, rgba(255, 250, 2
 }
 @media (max-width: 1279px) {
   /* gutter 64px */
-  .alt-orb-moon, .alt-orb-comet { display: none; }
+  .alt-orb-comet { display: none; }
   .alt-orb-earth  { left: -142px;  width: 200px; }
   .alt-orb-mars   { right: -126px; width: 184px; }
   .alt-orb-hole   { right: -322px; width: 380px; }
@@ -606,9 +604,27 @@ rgba(222, 234, 255, 0.075) 52%, rgba(255, 243, 230, 0.045) 59%, rgba(255, 250, 2
   .alt-orb-saturn { top: -184px; width: 580px; opacity: 0.7; }
   .alt-orb-galaxy { top: -140px; width: 440px; opacity: 0.7; }
 }
+/* The moon sits in the middle of the hero, behind the headline. It is a child of the hero
+   section rather than of the page-wide field, so it centres on the hero itself whatever
+   height that works out to, and it comes before the content in the DOM so the content
+   paints over it. The canopy is z-index 2 and still sits on top of both. */
+.alt-hero > .alt-orb-moon {
+  top: 50%; left: 50%; right: auto;
+  transform: translate(-50%, -50%);
+  width: 330px; opacity: 0.8;
+  animation-name: alt-orb-bob-hero;
+}
+@keyframes alt-orb-bob-hero {
+  0%, 100% { transform: translate(-50%, calc(-50% - 7px)); }
+  50%      { transform: translate(-50%, calc(-50% + 7px)); }
+}
+@media (max-width: 1279px) { .alt-hero > .alt-orb-moon { width: 260px; } }
+@media (max-width: 1099px) { .alt-hero > .alt-orb-moon { width: 230px; opacity: 0.72; } }
+@media (max-width: 767px)  { .alt-hero > .alt-orb-moon { width: 180px; opacity: 0.62; } }
 @media (prefers-reduced-motion: reduce) {
   .alt-orb { animation: none !important; }
   .alt-anchor > .alt-orb { transform: translateX(-50%); }
+  .alt-hero > .alt-orb-moon { transform: translate(-50%, -50%); }
 }
 /* ---- Cockpit: the hero reads as a canopy looking out on the star field ---- */
 .alt-cpit { position: absolute; inset: 14px; z-index: 2; pointer-events: none; }
